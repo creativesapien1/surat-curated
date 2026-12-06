@@ -1,0 +1,620 @@
+[
+  {
+    "id": "cafe-meraki",
+    "name": "Meraki The Coffee House",
+    "category": "cafes",
+    "zone": "Vesu / VIP Road",
+    "price": "₹600 for two",
+    "budgetTier": "premium",
+    "trueScore": 9.3,
+    "googleRating": 4.6,
+    "googleReviews": 1950,
+    "vouches": 156,
+    "overhyped": 23,
+    "badge": "Top Specialty Coffee",
+    "vibes": [
+      "Work-Friendly",
+      "Specialty Coffee",
+      "Lively Weekend"
+    ],
+    "sub_scores": [
+      {
+        "label": "Coffee Craft",
+        "score": 9.2
+      },
+      {
+        "label": "Work/Wi-Fi Utility",
+        "score": 8.5
+      },
+      {
+        "label": "Vibe & Comfort",
+        "score": 7.8
+      }
+    ],
+    "must_try": [
+      "Vietnamese cold brew",
+      "V60 pour-overs",
+      "Pour-over specials"
+    ],
+    "the_good": "Locals genuinely love the consistent specialty coffee and the productive weekday laptop-friendly atmosphere.",
+    "the_catch": "It gets way too loud and crowded on Saturday evenings with tough parking outside SNS Platina on Vesu road.",
+    "sentiment_bonus": 0.2
+  },
+  {
+    "id": "cafe-bungalow",
+    "name": "The Bungalow Cafe",
+    "category": "cafes",
+    "zone": "Vesu / VIP Road",
+    "price": "₹800 for two",
+    "budgetTier": "premium",
+    "trueScore": 9.1,
+    "googleRating": 4.5,
+    "googleReviews": 2400,
+    "vouches": 192,
+    "overhyped": 28,
+    "badge": "Best Garden Cafe",
+    "vibes": [
+      "Outdoor Seating",
+      "Group Hangouts",
+      "Wood-Fired Pizza",
+      "Evening Vibe"
+    ],
+    "sub_scores": [
+      {
+        "label": "Coffee Craft",
+        "score": 8.0
+      },
+      {
+        "label": "Work/Wi-Fi Utility",
+        "score": 5.5
+      },
+      {
+        "label": "Vibe & Comfort",
+        "score": 9.0
+      }
+    ],
+    "must_try": [
+      "Wood-Fired Pizzas",
+      "Affogato",
+      "Courtyard Seating"
+    ],
+    "the_good": "Locals love the lush converted-bungalow greenery and breezy outdoor courtyard for relaxed evening hangouts.",
+    "the_catch": "Ambient noise gets quite lively in the evenings, making it poorly suited for quiet laptop calls or focused work.",
+    "sentiment_bonus": 0.2
+  },
+  {
+    "id": "cafe-tibco",
+    "name": "Tibco The Roastery",
+    "category": "cafes",
+    "zone": "Piplod / Dumas Rd",
+    "price": "₹450 for two",
+    "budgetTier": "value",
+    "trueScore": 9.3,
+    "googleRating": 4.6,
+    "googleReviews": 2100,
+    "vouches": 168,
+    "overhyped": 25,
+    "badge": "Honest Roast Daily",
+    "vibes": [
+      "Specialty Coffee",
+      "Evening Hangout",
+      "Casual Vibe"
+    ],
+    "sub_scores": [
+      {
+        "label": "Coffee Craft",
+        "score": 9.0
+      },
+      {
+        "label": "Work/Wi-Fi Utility",
+        "score": 6.5
+      },
+      {
+        "label": "Vibe & Comfort",
+        "score": 8.0
+      }
+    ],
+    "must_try": [
+      "Spanish Iced Latte",
+      "Roasted Hazelnut Frappe",
+      "In-House Roasted Beans"
+    ],
+    "the_good": "Locals genuinely love the freshly roasted in-house coffee beans offered at honest, everyday prices alongside a brisk, lively service.",
+    "the_catch": "Outdoor seating gets quite warm during peak summer afternoons and there is very limited indoor desk space for long laptop sessions.",
+    "sentiment_bonus": 0.2
+  },
+  {
+    "id": "cafe-devilla",
+    "name": "De' Villa Garden Restro Lounge",
+    "category": "cafes",
+    "zone": "Vesu / VIP Road",
+    "price": "₹850 for two",
+    "budgetTier": "premium",
+    "trueScore": 9.0,
+    "googleRating": 4.5,
+    "googleReviews": 1700,
+    "vouches": 136,
+    "overhyped": 20,
+    "badge": "Lively Open-Air Lounge",
+    "vibes": [
+      "Outdoor Seating",
+      "Late Night",
+      "Large Groups",
+      "Lounge Vibe"
+    ],
+    "sub_scores": [
+      {
+        "label": "Coffee Craft",
+        "score": 6.8
+      },
+      {
+        "label": "Work/Wi-Fi Utility",
+        "score": 4.5
+      },
+      {
+        "label": "Vibe & Comfort",
+        "score": 8.5
+      }
+    ],
+    "must_try": [
+      "Peri-Peri Fondue",
+      "Belgian Mocha Shake",
+      "Open-air cabanas"
+    ],
+    "the_good": "Spacious open-air cabanas and manicured lawn seating provide a lively atmosphere for late-night gatherings with large groups.",
+    "the_catch": "It functions more as a casual bistro and lounge rather than a specialty coffee spot, and service tends to slow down on Sunday nights.",
+    "sentiment_bonus": 0.1
+  },
+  {
+    "id": "cafe-koffeeteriia",
+    "name": "Koffeeteriia",
+    "category": "cafes",
+    "zone": "Adajan / Pal",
+    "price": "₹500 for two",
+    "budgetTier": "value",
+    "trueScore": 9.0,
+    "googleRating": 4.5,
+    "googleReviews": 1350,
+    "vouches": 108,
+    "overhyped": 16,
+    "badge": "Reliable Neighborhood Coffee",
+    "vibes": [
+      "Cozy",
+      "Specialty Coffee",
+      "Casual Hangout"
+    ],
+    "sub_scores": [
+      {
+        "label": "Coffee Craft",
+        "score": 8.5
+      },
+      {
+        "label": "Work/Wi-Fi Utility",
+        "score": 7.0
+      },
+      {
+        "label": "Vibe & Comfort",
+        "score": 8.0
+      }
+    ],
+    "must_try": [
+      "Cold Brews",
+      "Espresso",
+      "Pourover"
+    ],
+    "the_good": "Locals genuinely love the friendly baristas who consistently pull properly dialed espresso and smooth cold brews.",
+    "the_catch": "The compact indoor seating area fills up quickly and can get crowded on weekend evenings.",
+    "sentiment_bonus": 0.1
+  },
+  {
+    "id": "rest-radhe",
+    "name": "Radhe Dhokla",
+    "category": "restaurants",
+    "zone": "Adajan / Pal",
+    "price": "₹300 for two",
+    "budgetTier": "value",
+    "trueScore": 9.4,
+    "googleRating": 4.6,
+    "googleReviews": 7200,
+    "vouches": 576,
+    "overhyped": 86,
+    "badge": "Best Surti Locho",
+    "vibes": [
+      "Quick Bites",
+      "Traditional Breakfast",
+      "Budget Friendly"
+    ],
+    "sub_scores": [
+      {
+        "label": "Taste Consistency",
+        "score": 9.2
+      },
+      {
+        "label": "Value for Money",
+        "score": 9.5
+      },
+      {
+        "label": "Weekend Service",
+        "score": 7.0
+      }
+    ],
+    "must_try": [
+      "Butter Locho",
+      "Cheese Locho",
+      "Nylon Dhokla"
+    ],
+    "the_good": "Locals love the piping-hot, authentic Surti locho and dhokla served with lightning-fast turnover.",
+    "the_catch": "Expect a 10 to 15 minute token wait if you visit during peak Sunday morning hours.",
+    "sentiment_bonus": 0.2
+  },
+  {
+    "id": "rest-1990",
+    "name": "1990 By Crazy Bite",
+    "category": "restaurants",
+    "zone": "Piplod / Dumas Rd",
+    "price": "₹1,250 for two",
+    "budgetTier": "premium",
+    "trueScore": 9.3,
+    "googleRating": 4.6,
+    "googleReviews": 3100,
+    "vouches": 248,
+    "overhyped": 37,
+    "badge": "Rich North Indian",
+    "vibes": [
+      "Family-Friendly",
+      "Consistent Quality",
+      "Weekend Crowded"
+    ],
+    "sub_scores": [
+      {
+        "label": "Taste Consistency",
+        "score": 9.2
+      },
+      {
+        "label": "Value for Money",
+        "score": 8.0
+      },
+      {
+        "label": "Weekend Service",
+        "score": 6.8
+      }
+    ],
+    "must_try": [
+      "Paneer Lababdar",
+      "Dal Bukhara",
+      "North Indian Gravies"
+    ],
+    "the_good": "Locals love the rich, ultra-consistent North Indian gravies backed by decades of catering pedigree.",
+    "the_catch": "Expect a 30 to 40 minute waiting queue outside on Saturday and Sunday dinners if you arrive after 8:15 PM.",
+    "sentiment_bonus": 0.2
+  },
+  {
+    "id": "rest-oran",
+    "name": "Oran The Gourmet Kitchen",
+    "category": "restaurants",
+    "zone": "Adajan / Pal",
+    "price": "₹1,400 for two",
+    "budgetTier": "premium",
+    "trueScore": 9.2,
+    "googleRating": 4.6,
+    "googleReviews": 1500,
+    "vouches": 120,
+    "overhyped": 18,
+    "badge": "Stunning Mediterranean Ambiance",
+    "vibes": [
+      "Date Night",
+      "Aesthetic Interiors",
+      "Gourmet Dining"
+    ],
+    "sub_scores": [
+      {
+        "label": "Taste Consistency",
+        "score": 8.5
+      },
+      {
+        "label": "Value for Money",
+        "score": 7.0
+      },
+      {
+        "label": "Weekend Service",
+        "score": 7.5
+      }
+    ],
+    "must_try": [
+      "Burmese Khao Suey",
+      "Dim Sums",
+      "Mediterranean Mains"
+    ],
+    "the_good": "Locals love the stunning Mediterranean-inspired interiors and standout dishes like the Burmese Khao Suey.",
+    "the_catch": "Premium pricing around ₹1,400 for two and indoor acoustics can get loud when full on weekends.",
+    "sentiment_bonus": 0.1
+  },
+  {
+    "id": "rest-sasumaa",
+    "name": "Sasumaa Gujarati Thali",
+    "category": "restaurants",
+    "zone": "Varachha / Katargam",
+    "price": "₹700 for two",
+    "budgetTier": "value",
+    "trueScore": 9.2,
+    "googleRating": 4.5,
+    "googleReviews": 8900,
+    "vouches": 712,
+    "overhyped": 106,
+    "badge": "Authentic Gujarati Thali",
+    "vibes": [
+      "Traditional",
+      "Family-Friendly",
+      "Fast Service",
+      "Value"
+    ],
+    "sub_scores": [
+      {
+        "label": "Taste Consistency",
+        "score": 9.1
+      },
+      {
+        "label": "Value for Money",
+        "score": 8.8
+      },
+      {
+        "label": "Weekend Service",
+        "score": 7.9
+      }
+    ],
+    "must_try": [
+      "Rotating Seasonal Farsan",
+      "Undhiyu",
+      "Unlimited Gujarati Thali"
+    ],
+    "the_good": "Locals genuinely love the relentless Surti hospitality and the high-speed service that keeps the delicious rotating seasonal farsan and thali portions endlessly flowing.",
+    "the_catch": "The brisk, high-turnover thali-hall pace is strictly meant for eating and isn't designed for slow, lingering conversations.",
+    "sentiment_bonus": 0.2
+  },
+  {
+    "id": "rest-spicevilla",
+    "name": "Spice Villa",
+    "category": "restaurants",
+    "zone": "City Light / Athwa",
+    "price": "₹1,100 for two",
+    "budgetTier": "premium",
+    "trueScore": 9.1,
+    "googleRating": 4.5,
+    "googleReviews": 2800,
+    "vouches": 224,
+    "overhyped": 33,
+    "badge": "Family Dinner Favorite",
+    "vibes": [
+      "Multi-Cuisine",
+      "Family Friendly",
+      "Sizzler Special"
+    ],
+    "sub_scores": [
+      {
+        "label": "Taste Consistency",
+        "score": 8.5
+      },
+      {
+        "label": "Value for Money",
+        "score": 8.0
+      },
+      {
+        "label": "Weekend Service",
+        "score": 7.0
+      }
+    ],
+    "must_try": [
+      "Sizzlers",
+      "Punjabi Dishes",
+      "Mocktails"
+    ],
+    "the_good": "Locals rely on this spacious venue for consistently good multi-cuisine meals and family get-togethers.",
+    "the_catch": "Valet parking gets heavily congested and wait times spike during peak weekend dinner hours.",
+    "sentiment_bonus": 0.1
+  },
+  {
+    "id": "mov-precia",
+    "name": "Rajhans Precia Multiplex",
+    "category": "theaters",
+    "zone": "Vesu / VIP Road",
+    "price": "₹250–₹480 / ticket",
+    "budgetTier": "premium",
+    "trueScore": 9.4,
+    "googleRating": 4.7,
+    "googleReviews": 3800,
+    "vouches": 304,
+    "overhyped": 45,
+    "badge": "Top Dolby Atmos",
+    "vibes": [
+      "Luxury Lounge",
+      "Immersive Audio",
+      "Pristine Clean"
+    ],
+    "sub_scores": [
+      {
+        "label": "4K Projection Clarity",
+        "score": 9.2
+      },
+      {
+        "label": "Dolby Sound & Acoustics",
+        "score": 9.5
+      },
+      {
+        "label": "Seat & F&B Value",
+        "score": 7.0
+      }
+    ],
+    "must_try": [
+      "Recliner Seats with Bass Impact",
+      "Fresh Popcorn",
+      "Nachos"
+    ],
+    "the_good": "Moviegoers enjoy crystal clear 4K laser projection paired with immersive Dolby Atmos sound that shakes the recliners.",
+    "the_catch": "Concession items like popcorn and nachos come with a hefty price tag on weekend nights.",
+    "sentiment_bonus": 0.1
+  },
+  {
+    "id": "mov-pvr",
+    "name": "PVR RahulRaj Mall PXL",
+    "category": "theaters",
+    "zone": "Piplod / Dumas Rd",
+    "price": "₹240–₹450 / ticket",
+    "budgetTier": "value",
+    "trueScore": 9.2,
+    "googleRating": 4.5,
+    "googleReviews": 8400,
+    "vouches": 672,
+    "overhyped": 100,
+    "badge": "Best PXL Screen",
+    "vibes": [
+      "Massive Screen",
+      "Action Blockbusters",
+      "Easy Parking"
+    ],
+    "sub_scores": [
+      {
+        "label": "4K Projection Clarity",
+        "score": 9.2
+      },
+      {
+        "label": "Dolby Sound & Acoustics",
+        "score": 8.8
+      },
+      {
+        "label": "Seat & F&B Value",
+        "score": 6.0
+      }
+    ],
+    "must_try": [
+      "PXL Auditorium Screenings",
+      "3D Action Blockbusters",
+      "Basement Parking"
+    ],
+    "the_good": "Locals genuinely love the massive PXL screen providing an IMAX-like scale and bright 3D projections with easy basement parking.",
+    "the_catch": "Snack prices are famously high and the surrounding mall can feel a bit quiet.",
+    "sentiment_bonus": 0.2
+  },
+  {
+    "id": "mov-inox",
+    "name": "INOX VR Mall Surat",
+    "category": "theaters",
+    "zone": "Piplod / Dumas Rd",
+    "price": "₹230–₹420 / ticket",
+    "budgetTier": "premium",
+    "trueScore": 9.4,
+    "googleRating": 4.6,
+    "googleReviews": 9600,
+    "vouches": 768,
+    "overhyped": 115,
+    "badge": "Best Mall Cinema",
+    "vibes": [
+      "Modern",
+      "Family-Friendly",
+      "Convenient"
+    ],
+    "sub_scores": [
+      {
+        "label": "4K Projection Clarity",
+        "score": 9.2
+      },
+      {
+        "label": "Dolby Sound & Acoustics",
+        "score": 8.8
+      },
+      {
+        "label": "Seat & F&B Value",
+        "score": 8.5
+      }
+    ],
+    "must_try": [
+      "Insignia laser screen experience",
+      "Pre-movie dinner pairing",
+      "Recliner seating"
+    ],
+    "the_good": "Locals genuinely love the spotless auditoriums and the convenience of pairing a movie with dining and shopping inside VR Mall.",
+    "the_catch": "The weekend evening car queue to enter the mall basement parking can take up to 20 minutes.",
+    "sentiment_bonus": 0.2
+  },
+  {
+    "id": "mov-valentine",
+    "name": "Valentine Multiplex",
+    "category": "theaters",
+    "zone": "Piplod / Dumas Rd",
+    "price": "₹130–₹240 / ticket",
+    "budgetTier": "value",
+    "trueScore": 9.0,
+    "googleRating": 4.4,
+    "googleReviews": 11200,
+    "vouches": 896,
+    "overhyped": 134,
+    "badge": "Best Budget Movies",
+    "vibes": [
+      "Budget Friendly",
+      "Family Classic",
+      "Casual Hangout"
+    ],
+    "sub_scores": [
+      {
+        "label": "4K Projection Clarity",
+        "score": 7.5
+      },
+      {
+        "label": "Dolby Sound & Acoustics",
+        "score": 7.2
+      },
+      {
+        "label": "Seat & F&B Value",
+        "score": 9.0
+      }
+    ],
+    "must_try": [
+      "Affordable popcorn combos",
+      "Open lawn hangout area",
+      "Main auditorium weekend screenings"
+    ],
+    "the_good": "Locals genuinely love the classic vibe, open lawn area, and ticket and snack prices that cost half of luxury chains.",
+    "the_catch": "Screen brightness and acoustics in smaller audis are not on par with newer premium multiplexes.",
+    "sentiment_bonus": 0.2
+  },
+  {
+    "id": "mov-cinepolis",
+    "name": "Cinepolis Imperial Square Mall",
+    "category": "theaters",
+    "zone": "Adajan / Pal",
+    "price": "₹200–₹380 / ticket",
+    "budgetTier": "premium",
+    "trueScore": 9.1,
+    "googleRating": 4.5,
+    "googleReviews": 6400,
+    "vouches": 512,
+    "overhyped": 76,
+    "badge": "Best Adajan Multiplex",
+    "vibes": [
+      "Convenient Location",
+      "Clean Screens",
+      "Family Friendly"
+    ],
+    "sub_scores": [
+      {
+        "label": "4K Projection Clarity",
+        "score": 8.5
+      },
+      {
+        "label": "Dolby Sound & Acoustics",
+        "score": 8.0
+      },
+      {
+        "label": "Seat & F&B Value",
+        "score": 7.0
+      }
+    ],
+    "must_try": [
+      "Stadium Seating Rows",
+      "Regular Screen Experience",
+      "Mall Food Court Snacks"
+    ],
+    "the_good": "Locals love the convenient location in Adajan and Pal that saves them from crossing the river to Dumas Road.",
+    "the_catch": "The attached mall food court options are notably smaller compared to competing malls.",
+    "sentiment_bonus": 0.1
+  }
+]

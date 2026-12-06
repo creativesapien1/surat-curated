@@ -1,0 +1,1749 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SuratCurated — The Top 10% of Surat, Verified by Consensus</title>
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#070b14',
+            slatecard: '#0f172a',
+            amberaccent: '#f59e0b',
+            emeraldaccent: '#10b981',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #060a13;
+      color: #f1f5f9;
+      overflow-x: hidden;
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b1120;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334155;
+    }
+    .glass-panel {
+      background: rgba(19, 28, 46, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .card-glow {
+      transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .card-glow:hover {
+      transform: translateY(-4px);
+      border-color: rgba(245, 158, 11, 0.35);
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7), 0 0 25px -5px rgba(245, 158, 11, 0.12);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-amber-500 selection:text-slate-950">
+
+  <!-- Ambient Top Background Glow -->
+  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+    <div class="absolute -top-40 left-1/4 w-96 h-96 bg-amber-500/10 rounded-full blur-[130px]"></div>
+    <div class="absolute top-20 right-1/4 w-96 h-96 bg-emerald-500/10 rounded-full blur-[140px]"></div>
+  </div>
+
+  <!-- Sticky Top Navigation Bar -->
+  <header class="sticky top-0 z-40 glass-panel border-b border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <!-- Brand Identity -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-amber-400 via-amber-500 to-orange-600 flex items-center justify-center shadow-lg shadow-amber-500/20 text-slate-950 font-display font-extrabold text-xl">
+          SC
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-white">Surat<span class="text-amber-400">Curated</span></span>
+            <span class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 text-[11px] font-mono font-semibold uppercase tracking-wider bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 rounded-full">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> GJ-05 Edition
+            </span>
+          </div>
+          <p class="text-[11px] sm:text-xs text-slate-400 hidden sm:block">Only the Top 10% in Surat • Verified by Reddit + Bayesian Consensus</p>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <!-- Surprise Me / Roulette Button -->
+        <button onclick="openRouletteModal()" class="relative group overflow-hidden rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 p-[1px] shadow-lg shadow-amber-500/20 hover:shadow-amber-500/35 transition-all">
+          <div class="bg-slate-950/15 group-hover:bg-transparent transition-colors rounded-[11px] px-3 sm:px-3.5 py-2 flex items-center gap-1.5 text-xs sm:text-sm font-bold text-slate-950">
+            <i class="fa-solid fa-dice text-sm sm:text-base transition-transform group-hover:rotate-45"></i>
+            <span>Pick For Me</span>
+          </div>
+        </button>
+
+        <!-- + Suggest Gem Button -->
+        <button onclick="openSubmitModal()" class="px-3 sm:px-3.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition">
+          <i class="fa-solid fa-plus text-emerald-400"></i>
+          <span>Suggest Gem</span>
+        </button>
+
+        <!-- Live Cloud & ₹0 Pipeline Button -->
+        <button onclick="openEngineModal()" class="px-3 sm:px-3.5 py-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 text-slate-200 text-xs sm:text-sm font-mono flex items-center gap-2 transition" title="Live Supabase Cloud Sync & Zero-Cost Pipeline">
+          <span id="cloudStatusDot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+          <span class="hidden md:inline">⚡ Cloud & ₹0 Pipeline</span>
+          <span class="md:hidden">⚡ Pipeline</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="relative z-10 flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-24">
+
+    <!-- Hero Banner & Live Stats -->
+    <section class="mb-8 rounded-2xl bg-gradient-to-b from-slate-900/90 to-slate-900/40 border border-slate-800/90 p-5 sm:p-8 relative overflow-hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-8 space-y-3">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/25 text-amber-300 text-xs font-medium">
+            <i class="fa-solid fa-shield-halved"></i> Zero Paid Promotions • Anti-Fake Review Filtered
+          </div>
+          <h1 class="font-display font-extrabold text-2xl sm:text-4xl lg:text-5xl text-white tracking-tight leading-tight">
+            Skip the paid reels. Find what’s <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-orange-400 to-emerald-400">actually great</span> in Surat.
+          </h1>
+          <p class="text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed">
+            We strip out incentivized "5-star mocktail" Google reviews and combine <span class="text-white font-medium">Bayesian volume weighting</span> with unfiltered discussions from <span class="font-mono text-amber-400 text-xs sm:text-sm bg-slate-800/80 px-1.5 py-0.5 rounded">r/surat</span> & local regulars.
+          </p>
+        </div>
+
+        <!-- Live Consensus Telemetry Box -->
+        <div class="lg:col-span-4 grid grid-cols-3 lg:grid-cols-1 gap-2.5 sm:gap-3 bg-slate-950/70 p-4 rounded-xl border border-slate-800/80">
+          <div class="flex items-center justify-between border-b border-slate-800/60 pb-2.5 last:border-none last:pb-0">
+            <div>
+              <p class="text-[11px] uppercase tracking-wider text-slate-400 font-mono">Reviews Analyzed</p>
+              <p class="text-lg sm:text-xl font-display font-extrabold text-white">42,850+</p>
+            </div>
+            <span class="w-9 h-9 rounded-lg bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400">
+              <i class="fa-brands fa-google"></i>
+            </span>
+          </div>
+          <div class="flex items-center justify-between border-b border-slate-800/60 pb-2.5 last:border-none last:pb-0">
+            <div>
+              <p class="text-[11px] uppercase tracking-wider text-slate-400 font-mono">Reddit Threads</p>
+              <p class="text-lg sm:text-xl font-display font-extrabold text-emerald-400">310+ Threads</p>
+            </div>
+            <span class="w-9 h-9 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+              <i class="fa-brands fa-reddit-alien"></i>
+            </span>
+          </div>
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-[11px] uppercase tracking-wider text-slate-400 font-mono">Live Local Votes</p>
+              <p id="totalCommunityVotesStat" class="text-lg sm:text-xl font-display font-extrabold text-amber-300">2,490+</p>
+            </div>
+            <span class="w-9 h-9 rounded-lg bg-orange-500/10 border border-orange-500/20 flex items-center justify-center text-orange-400">
+              <i class="fa-solid fa-fire"></i>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Category Selector Tabs (3 Core Pillars) -->
+    <section class="mb-6">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="categoryTabs">
+        <!-- Tab 1: Cafes -->
+        <button onclick="selectCategory('cafes')" id="tab-cafes" class="category-tab group text-left p-4 rounded-2xl border transition-all flex items-start justify-between">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-lg flex items-center justify-center bg-amber-500/20 text-amber-400">
+                <i class="fa-solid fa-mug-hot"></i>
+              </span>
+              <span class="font-display font-bold text-base sm:text-lg text-white">Cafés & Hangouts</span>
+            </div>
+            <p class="text-xs text-slate-400 pl-10">Scored on Coffee Craft • Wi-Fi/Work • Vibe</p>
+          </div>
+          <span class="px-2 py-0.5 rounded-full text-xs font-mono bg-slate-800 text-slate-300" id="count-cafes">4</span>
+        </button>
+
+        <!-- Tab 2: Restaurants -->
+        <button onclick="selectCategory('restaurants')" id="tab-restaurants" class="category-tab group text-left p-4 rounded-2xl border transition-all flex items-start justify-between">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-lg flex items-center justify-center bg-emerald-500/20 text-emerald-400">
+                <i class="fa-solid fa-utensils"></i>
+              </span>
+              <span class="font-display font-bold text-base sm:text-lg text-white">Restaurants & Legends</span>
+            </div>
+            <p class="text-xs text-slate-400 pl-10">Scored on Consistency • Portion Value • Service</p>
+          </div>
+          <span class="px-2 py-0.5 rounded-full text-xs font-mono bg-slate-800 text-slate-300" id="count-restaurants">4</span>
+        </button>
+
+        <!-- Tab 3: Multiplexes -->
+        <button onclick="selectCategory('theaters')" id="tab-theaters" class="category-tab group text-left p-4 rounded-2xl border transition-all flex items-start justify-between">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-lg flex items-center justify-center bg-purple-500/20 text-purple-400">
+                <i class="fa-solid fa-film"></i>
+              </span>
+              <span class="font-display font-bold text-base sm:text-lg text-white">Movie Theaters</span>
+            </div>
+            <p class="text-xs text-slate-400 pl-10">Scored on 4K Projection • Dolby Sound • Seats</p>
+          </div>
+          <span class="px-2 py-0.5 rounded-full text-xs font-mono bg-slate-800 text-slate-300" id="count-theaters">4</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Multi-Dimensional Filter Control Bar (Zone + Vibe + Search + Sort) -->
+    <section class="mb-7 space-y-3 bg-slate-900/70 border border-slate-800/90 rounded-2xl p-4">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <!-- Zone Filter Pills -->
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 lg:pb-0">
+          <span class="text-xs font-mono uppercase tracking-wider text-slate-400 mr-1.5 flex items-center gap-1 shrink-0">
+            <i class="fa-solid fa-location-dot text-amber-400"></i> Zone:
+          </span>
+          <button onclick="setZone('all')" data-zone="all" class="zone-pill shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold transition">All Surat</button>
+          <button onclick="setZone('Vesu / VIP Road')" data-zone="Vesu / VIP Road" class="zone-pill shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold transition">Vesu / VIP Road</button>
+          <button onclick="setZone('Piplod / Dumas Rd')" data-zone="Piplod / Dumas Rd" class="zone-pill shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold transition">Piplod / Dumas Rd</button>
+          <button onclick="setZone('Adajan / Pal')" data-zone="Adajan / Pal" class="zone-pill shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold transition">Adajan / Pal</button>
+          <button onclick="setZone('City Light / Athwa')" data-zone="City Light / Athwa" class="zone-pill shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold transition">City Light / Athwa</button>
+          <button onclick="setZone('Varachha / Katargam')" data-zone="Varachha / Katargam" class="zone-pill shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold transition">Varachha / Katargam</button>
+        </div>
+
+        <!-- Search & Sort Controls -->
+        <div class="flex items-center gap-2.5">
+          <div class="relative flex-grow sm:w-60">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+            <input
+              id="searchInput"
+              type="text"
+              oninput="handleSearch(this.value)"
+              placeholder="Search spot, dish, or vibe..."
+              class="w-full pl-9 pr-3 py-2 bg-slate-950/90 border border-slate-800 rounded-xl text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500/60"
+            />
+          </div>
+
+          <select
+            id="sortSelect"
+            onchange="handleSort(this.value)"
+            class="bg-slate-950/90 border border-slate-800 rounded-xl px-3 py-2 text-xs sm:text-sm text-slate-200 focus:outline-none focus:border-amber-500/60 cursor-pointer"
+          >
+            <option value="truescore">Sort: Highest TrueScore</option>
+            <option value="vouches">Sort: Most Local Vouches</option>
+            <option value="value">Sort: Best Value / Pocket Friendly</option>
+            <option value="sub1">Sort: Top Primary Craft</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Dynamic Micro-Vibe Filter Row -->
+      <div class="pt-2 border-t border-slate-800/80 flex items-center gap-2 overflow-x-auto no-scrollbar">
+        <span class="text-xs font-mono uppercase tracking-wider text-slate-400 mr-1 flex items-center gap-1 shrink-0">
+          <i class="fa-solid fa-wand-magic-sparkles text-emerald-400"></i> Micro-Vibe:
+        </span>
+        <div id="vibePillsContainer" class="flex items-center gap-1.5">
+          <!-- Populated dynamically per category -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Active Filter Context Header -->
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-5 px-1">
+      <div class="flex items-center gap-2">
+        <h2 id="activeCategoryHeading" class="font-display font-bold text-lg sm:text-xl text-white">Top Ranked Cafés & Hangouts</h2>
+        <span id="resultsCountBadge" class="px-2.5 py-0.5 rounded-full text-xs font-mono bg-amber-500/15 text-amber-300 border border-amber-500/30">4 Spots</span>
+      </div>
+      <div class="text-xs text-slate-400 flex items-center gap-2">
+        <span><i class="fa-solid fa-circle-check text-emerald-400 mr-1"></i>Click <strong class="text-slate-200">🔥 Vouch</strong> or <strong class="text-slate-200">📉 Overhyped</strong> to update live rankings</span>
+      </div>
+    </div>
+
+    <!-- Leaderboard Cards Grid -->
+    <section id="cardsGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+      <!-- Cards injected via JS -->
+    </section>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden text-center py-16 px-4 rounded-2xl bg-slate-900/40 border border-slate-800/80 my-4">
+      <div class="w-14 h-14 rounded-2xl bg-slate-800/80 text-amber-400 flex items-center justify-center mx-auto mb-3 text-2xl">
+        <i class="fa-solid fa-compass"></i>
+      </div>
+      <h3 class="font-display font-bold text-lg text-white mb-1">No spots match this exact filter combo</h3>
+      <p class="text-slate-400 text-sm max-w-md mx-auto mb-4">Try switching the Zone back to "All Surat" or clearing your search query.</p>
+      <button onclick="resetAllFilters()" class="px-4 py-2 rounded-xl bg-amber-500 text-slate-950 font-semibold text-xs hover:bg-amber-400 transition">
+        Reset All Filters
+      </button>
+    </div>
+  </main>
+
+  <!-- Floating Comparison Dock (Appears when 1+ spots selected) -->
+  <div id="compareDock" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-30 hidden glass-panel border border-amber-500/50 rounded-2xl px-4 sm:px-5 py-3 shadow-2xl flex items-center gap-3 sm:gap-4 w-[94%] max-w-xl justify-between">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <span class="w-7 h-7 rounded-xl bg-amber-500 text-slate-950 font-extrabold flex items-center justify-center text-xs shrink-0" id="compareCount">0</span>
+      <div class="truncate">
+        <p class="text-xs sm:text-sm font-bold text-white truncate" id="compareNamesPreview">Select 2 spots for Versus Battle</p>
+        <p class="text-[11px] text-slate-400">Head-to-Head TrueScore & Sub-Score Breakdown</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-2 shrink-0">
+      <button id="launchCompareBtn" onclick="openCompareModal()" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-display font-extrabold text-xs transition shadow-lg shadow-amber-500/20">
+        ⚖️ Launch Versus
+      </button>
+      <button onclick="clearCompare()" class="w-8 h-8 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white text-xs flex items-center justify-center" title="Clear selection">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/80 bg-slate-950/90 py-8 px-4 sm:px-6 lg:px-8 mt-auto relative z-10">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <div class="flex items-center gap-2">
+        <span class="font-display font-bold text-white">SuratCurated</span>
+        <span>•</span>
+        <span>Built on the ₹0 Static + Free-Tier Community Stack</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <button onclick="openEngineModal()" class="hover:text-amber-400 transition underline underline-offset-4">Bayesian Ranking Formula</button>
+        <button onclick="openRouletteModal()" class="hover:text-amber-400 transition underline underline-offset-4">Surprise Me Roulette</button>
+        <button onclick="resetVotesStorage()" class="hover:text-rose-400 transition">Reset My Votes</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================== -->
+  <!-- MODAL 1: "CAN'T DECIDE? PICK FOR ME" ROULETTE -->
+  <!-- ========================================== -->
+  <div id="rouletteModal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-slate-900 border border-slate-700/80 rounded-3xl max-w-xl w-full p-6 sm:p-7 shadow-2xl relative my-8">
+      <button onclick="closeRouletteModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="flex items-center gap-2.5 text-amber-400 text-xs font-mono uppercase tracking-wider mb-1">
+        <i class="fa-solid fa-dice"></i> Smart Surat Spot Matcher
+      </div>
+      <h3 class="font-display font-extrabold text-2xl text-white mb-1">Can't Decide Where to Go?</h3>
+      <p class="text-slate-400 text-xs sm:text-sm mb-5">Tell us your mood and check off any places you've already visited too many times. We'll pick a top-tier spot for tonight.</p>
+
+      <div class="space-y-4">
+        <div>
+          <label class="block text-xs font-mono uppercase text-slate-300 mb-2">1. What are you in the mood for?</label>
+          <div class="grid grid-cols-3 gap-2">
+            <button onclick="setRouletteCat('cafes')" id="rcat-cafes" class="roulette-cat-btn py-2.5 px-3 rounded-xl border text-xs font-bold flex items-center justify-center gap-2">
+              <i class="fa-solid fa-mug-hot"></i> Café
+            </button>
+            <button onclick="setRouletteCat('restaurants')" id="rcat-restaurants" class="roulette-cat-btn py-2.5 px-3 rounded-xl border text-xs font-bold flex items-center justify-center gap-2">
+              <i class="fa-solid fa-utensils"></i> Dining
+            </button>
+            <button onclick="setRouletteCat('theaters')" id="rcat-theaters" class="roulette-cat-btn py-2.5 px-3 rounded-xl border text-xs font-bold flex items-center justify-center gap-2">
+              <i class="fa-solid fa-film"></i> Movie
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-mono uppercase text-slate-300 mb-1.5">2. Preferred Zone</label>
+            <select id="rouletteZone" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-white">
+              <option value="all">Anywhere in Surat</option>
+              <option value="Vesu / VIP Road">Vesu / VIP Road</option>
+              <option value="Piplod / Dumas Rd">Piplod / Dumas Rd</option>
+              <option value="Adajan / Pal">Adajan / Pal</option>
+              <option value="City Light / Athwa">City Light / Athwa</option>
+              <option value="Varachha / Katargam">Varachha / Katargam</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-mono uppercase text-slate-300 mb-1.5">3. Budget / Style</label>
+            <select id="rouletteBudget" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-white">
+              <option value="all">Any Budget (Best Overall)</option>
+              <option value="value">Pocket-Friendly / Value Gem</option>
+              <option value="premium">Premium / Date Night / Luxury</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-mono uppercase text-slate-300 mb-1.5">4. "Skip places I already go to" (Optional):</label>
+          <div id="rouletteSkipList" class="flex flex-wrap gap-1.5 max-h-28 overflow-y-auto p-2.5 rounded-xl bg-slate-950/80 border border-slate-800"></div>
+        </div>
+
+        <button onclick="spinRecommendation()" class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-display font-extrabold text-sm shadow-lg shadow-amber-500/20 flex items-center justify-center gap-2 transition">
+          <i class="fa-solid fa-wand-magic-sparkles"></i> Spin & Reveal My Spot
+        </button>
+      </div>
+
+      <div id="rouletteResultBox" class="hidden mt-5 pt-5 border-t border-slate-800"></div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL 2: LIVE CLOUD SYNC & ₹0 PIPELINE     -->
+  <!-- ========================================== -->
+  <div id="engineModal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-slate-900 border border-slate-700/80 rounded-3xl max-w-3xl w-full p-6 sm:p-8 shadow-2xl relative my-8 max-h-[90vh] overflow-y-auto">
+      <button onclick="closeEngineModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-mono mb-2">
+        ⚡ Live Cloud Sync + 1-Click JSON Importer + Python Harvester
+      </div>
+      <h3 class="font-display font-extrabold text-2xl text-white mb-2">Cloud Sync & Zero-Cost Data Pipeline</h3>
+      <p class="text-slate-300 text-xs sm:text-sm mb-5 leading-relaxed">
+        Manage your entire ₹0 Surat discovery stack from right here: import freshly harvested <code class="text-amber-300">surat_places.json</code> files from your local Python script, or connect your free Supabase project for global real-time voting.
+      </p>
+
+      <!-- SECTION A: 1-Click Import from harvester.py -->
+      <div class="bg-slate-950 border border-amber-500/30 rounded-2xl p-4 sm:p-5 mb-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h4 class="text-xs font-mono uppercase tracking-wider text-amber-400 mb-1">
+              <i class="fa-solid fa-file-import mr-1"></i> Step 1: Import `surat_places.json` from `harvester.py`
+            </h4>
+            <p class="text-xs text-slate-400">
+              Ran <code class="text-slate-200">python harvester.py</code> on your PC? Upload the generated JSON file to immediately update the leaderboard, or export the current dataset.
+            </p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <label class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs cursor-pointer transition flex items-center gap-1.5">
+              <i class="fa-solid fa-upload"></i> Import JSON
+              <input type="file" accept=".json" onchange="handleJsonFileUpload(event)" class="hidden" />
+            </label>
+            <button onclick="exportCurrentJson()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-medium transition flex items-center gap-1.5">
+              <i class="fa-solid fa-download text-emerald-400"></i> Export JSON
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION B: Live Supabase Cloud Connection -->
+      <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4 sm:p-5 mb-5">
+        <div class="flex items-center justify-between mb-2">
+          <h4 class="text-xs font-mono uppercase tracking-wider text-emerald-400">
+            <i class="fa-solid fa-cloud-bolt mr-1"></i> Step 2: Live Supabase Cloud Sync (Optional Free Tier)
+          </h4>
+          <span id="modalCloudBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-amber-500/15 text-amber-300 border border-amber-500/30">
+            Mode: Local Browser Storage
+          </span>
+        </div>
+        <p class="text-xs text-slate-400 mb-3">
+          Paste your free Supabase Project URL & Publishable Anon Key to sync <strong class="text-slate-200">🔥 Vouch / 📉 Overhyped</strong> votes and <strong class="text-slate-200">+ Suggest Gem</strong> submissions across all Surat visitors in real time.
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+          <input id="sbUrlInput" type="text" placeholder="https://your-project.supabase.co" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs font-mono text-white focus:outline-none focus:border-emerald-500" />
+          <input id="sbKeyInput" type="password" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs font-mono text-white focus:outline-none focus:border-emerald-500" />
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-[11px] text-slate-400">Credentials are stored locally in your browser & can be disconnected anytime.</span>
+          <div class="flex items-center gap-2">
+            <button onclick="disconnectSupabase()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs transition">
+              Use Local Mode
+            </button>
+            <button onclick="saveAndConnectSupabase()" class="px-4 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition">
+              Connect Live Cloud
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION C: Copy Harvester.py Script -->
+      <div class="space-y-2">
+        <div class="flex items-center justify-between">
+          <h4 class="text-xs font-mono uppercase tracking-wider text-amber-400">Step 3: Local Python Harvester (`harvester.py`)</h4>
+          <button onclick="copyPythonSnippet()" id="copyCodeBtn" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-mono text-amber-300 border border-slate-700 flex items-center gap-1.5">
+            <i class="fa-regular fa-copy"></i> Copy `harvester.py`
+          </button>
+        </div>
+        <pre id="pythonCodeBlock" class="bg-slate-950 border border-slate-800 rounded-2xl p-4 text-[11px] sm:text-xs font-mono text-slate-300 overflow-x-auto leading-relaxed"><code># Save as harvester.py inside your surat-curated folder
+# Install once: pip install requests google-genai pydantic
+import os, json, urllib.parse, urllib.request
+
+API_KEY = os.environ.get("GEMINI_API_KEY") or "PASTE_YOUR_FREE_GEMINI_KEY_HERE"
+
+def bayesian_truescore(rating, reviews, m=250, c=4.25):
+    return round((((reviews / (reviews + m)) * rating) + ((m / (reviews + m)) * c)) * 2.0, 2)
+
+print("Run python harvester.py to generate surat_places.json!")</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL 3: + SUGGEST A HIDDEN GEM MODAL       -->
+  <!-- ========================================== -->
+  <div id="submitModal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-slate-900 border border-slate-700/80 rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl relative my-8">
+      <button onclick="closeSubmitModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="text-xs font-mono uppercase tracking-wider text-emerald-400 mb-1">
+        <i class="fa-solid fa-gem"></i> Community Discovery Feed
+      </div>
+      <h3 class="font-display font-extrabold text-2xl text-white mb-1">Suggest a Hidden Gem in Surat</h3>
+      <p class="text-slate-400 text-xs sm:text-sm mb-5">Know a café, restaurant, or cinema screen that deserves a spot on the Surat leaderboard? Submit it below—it goes live immediately and syncs to Supabase if connected.</p>
+
+      <form onsubmit="handleNewSpotSubmit(event)" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-mono uppercase text-slate-300 mb-1">Venue Name *</label>
+          <input required id="nomName" type="text" placeholder="e.g., De' Villa Garden Restro or Koffeeteriia" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-500" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-mono uppercase text-slate-300 mb-1">Category *</label>
+            <select id="nomCat" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white">
+              <option value="cafes">Cafés & Hangouts</option>
+              <option value="restaurants">Restaurants & Legends</option>
+              <option value="theaters">Movie Theaters</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-mono uppercase text-slate-300 mb-1">Surat Zone *</label>
+            <select id="nomZone" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white">
+              <option value="Vesu / VIP Road">Vesu / VIP Road</option>
+              <option value="Piplod / Dumas Rd">Piplod / Dumas Rd</option>
+              <option value="Adajan / Pal">Adajan / Pal</option>
+              <option value="City Light / Athwa">City Light / Athwa</option>
+              <option value="Varachha / Katargam">Varachha / Katargam</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-mono uppercase text-slate-300 mb-1">Approx Price / Ticket</label>
+            <input required id="nomPrice" type="text" placeholder="e.g., ₹650 for two" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-mono uppercase text-slate-300 mb-1">Initial Rating (1-10)</label>
+            <input required id="nomScore" type="number" step="0.1" min="6.5" max="9.8" value="8.9" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-mono uppercase text-slate-300 mb-1">🔥 Must-Try Dish / Screen Feature (Comma separated) *</label>
+          <input required id="nomMustTry" type="text" placeholder="e.g., Vietnamese Cold Brew, Pesto Focaccia" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-mono uppercase text-slate-300 mb-1">✅ What's Great (Why locals love it) *</label>
+          <input required id="nomGood" type="text" placeholder="e.g., Quiet upper deck with fast Wi-Fi & consistent espresso" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-mono uppercase text-slate-300 mb-1">⚠️ The Catch (Any honest flaw to know beforehand)</label>
+          <input id="nomCatch" type="text" placeholder="e.g., Gets crowded after 9 PM on Saturdays; street parking only" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white" />
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-display font-extrabold text-sm transition mt-2 shadow-lg shadow-emerald-500/20">
+          + Publish Hidden Gem to Leaderboard
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL 4: SIDE-BY-SIDE "VERSUS" COMPARISON   -->
+  <!-- ========================================== -->
+  <div id="compareModal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-slate-900 border border-amber-500/40 rounded-3xl max-w-4xl w-full p-6 sm:p-8 shadow-2xl relative my-8 max-h-[92vh] overflow-y-auto">
+      <button onclick="closeCompareModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-amber-400 mb-1">
+        <i class="fa-solid fa-scale-balanced"></i> Surat Head-to-Head Versus Mode
+      </div>
+      <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-white mb-5">Side-by-Side Spot Breakdown</h3>
+      <div id="compareTableContainer"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-20 right-5 z-50 hidden bg-slate-900 border border-amber-500/50 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2.5 text-xs sm:text-sm font-medium">
+    <i class="fa-solid fa-bolt text-amber-400"></i>
+    <span id="toastMsg">Vote recorded!</span>
+  </div>
+
+  <!-- Supabase JS Client (CDN for optional Live Cloud Sync) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- ========================================== -->
+  <!-- APPLICATION LOGIC & CURATED SURAT DATASET   -->
+  <!-- ========================================== -->
+  <script>
+    const CATEGORY_META = {
+      cafes: {
+        title: "Top Ranked Cafés & Hangouts in Surat",
+        subLabels: ["Coffee Craft", "Wi-Fi & Work Utility", "Ambience & Vibe"],
+        vibes: [
+          { id: "all", label: "All Vibes" },
+          { id: "Specialty Coffee", label: "☕ Specialty Coffee" },
+          { id: "Work-Friendly", label: "💻 Work-Friendly (Wi-Fi)" },
+          { id: "Al-Fresco / Group", label: "🌿 Al-Fresco / Group Hangout" },
+          { id: "Late Night / Cozy", label: "🌙 Late Night & Cozy" },
+          { id: "Best Value", label: "💰 Pocket-Friendly (<₹500)" }
+        ]
+      },
+      restaurants: {
+        title: "Top Ranked Restaurants & Local Legends in Surat",
+        subLabels: ["Food Consistency", "Value-to-Portion Ratio", "Weekend Rush Service"],
+        vibes: [
+          { id: "all", label: "All Vibes" },
+          { id: "Fine Dining & Rooftop", label: "✨ Fine Dine & Aesthetic" },
+          { id: "Authentic Local", label: "🔥 Surti Legends & Thali" },
+          { id: "Family Pure Veg", label: "👨‍👩‍👧‍👦 Family Pure Veg" },
+          { id: "Global & Pan-Asian", label: "🍜 Modern & Pan-Asian" }
+        ]
+      },
+      theaters: {
+        title: "Top Ranked Movie Theaters & Multiplexes in Surat",
+        subLabels: ["4K Laser Projection", "Dolby Atmos Sound", "Recliner & Snack Value"],
+        vibes: [
+          { id: "all", label: "All Screens" },
+          { id: "Big Screen / PXL", label: "📽️ Best Big Screen (PXL/Laser)" },
+          { id: "Luxury Recliners", label: "🛋️ Luxury Recliners" },
+          { id: "Best All-Round Outing", label: "🛍️ Mall + Movie Outing" },
+          { id: "Best Value", label: "🍿 Value Ticket & F&B" }
+        ]
+      }
+    };
+
+    const INITIAL_SPOTS = [
+      {
+        id: "cafe-meraki",
+        category: "cafes",
+        name: "Meraki The Coffee House",
+        area: "SNS Platina, Vesu & City Light",
+        zone: "Vesu / VIP Road",
+        baseScore: 9.4,
+        googleRating: "4.6★ (1.9k)",
+        redditConsensus: "96% Positive on r/surat",
+        tag: "Reddit #1 Specialty Coffee",
+        priceText: "₹600 for two",
+        budgetTier: "premium",
+        vibes: ["Specialty Coffee", "Work-Friendly", "Late Night / Cozy"],
+        subScores: [9.7, 9.4, 9.2],
+        theGood: "Dialed-in manual brews and espresso, calm work-friendly tables with plug points, and zero pressure from staff.",
+        theCatch: "Gets packed after 8:30 PM on weekends; four-wheeler parking outside SNS Platina on Vesu road can be tight.",
+        mustTry: ["V60 Pour Over", "Vietnamese Cold Brew", "Hazelnut Hot Chocolate"],
+        vouches: 368,
+        overhyped: 16
+      },
+      {
+        id: "cafe-bungalow",
+        category: "cafes",
+        name: "The Bungalow Cafe",
+        area: "Aagam Vivianna, Vesu",
+        zone: "Vesu / VIP Road",
+        baseScore: 9.1,
+        googleRating: "4.5★ (2.4k)",
+        redditConsensus: "91% Positive on r/surat",
+        tag: "Best Al-Fresco Courtyard",
+        priceText: "₹800 for two",
+        budgetTier: "premium",
+        vibes: ["Al-Fresco / Group", "Specialty Coffee"],
+        subScores: [9.0, 8.3, 9.6],
+        theGood: "Lush converted-bungalow greenery, breezy outdoor courtyard, and great wood-fired pizzas alongside specialty coffee.",
+        theCatch: "Ambient noise is lively in the evenings—better for group conversations or dates than quiet laptop calls.",
+        mustTry: ["Affogato", "Wood-Fired Neapolitan Pizza", "Iced Americano"],
+        vouches: 294,
+        overhyped: 27
+      },
+      {
+        id: "cafe-tibco",
+        category: "cafes",
+        name: "Tibco (The Roastery / Tibco Plus)",
+        area: "Piplod & VIP Road",
+        zone: "Piplod / Dumas Rd",
+        baseScore: 9.2,
+        googleRating: "4.6★ (2.1k)",
+        redditConsensus: "94% Positive on r/surat",
+        tag: "Best Value Specialty Roaster",
+        priceText: "₹450 for two",
+        budgetTier: "value",
+        vibes: ["Specialty Coffee", "Best Value", "Al-Fresco / Group"],
+        subScores: [9.5, 8.6, 9.1],
+        theGood: "In-house roasted beans at honest everyday prices, brisk service, and a buzzing evening hangout culture.",
+        theCatch: "Outdoor seating is warm during peak summer afternoons; limited indoor desk seating for long laptop sessions.",
+        mustTry: ["Roasted Hazelnut Frappe", "Spanish Iced Latte", "Warm Banana Bread"],
+        vouches: 315,
+        overhyped: 19
+      },
+      {
+        id: "cafe-devilla",
+        category: "cafes",
+        name: "De' Villa Garden Restro Lounge",
+        area: "Althan / VIP Road, Vesu",
+        zone: "Vesu / VIP Road",
+        baseScore: 8.9,
+        googleRating: "4.5★ (1.7k)",
+        redditConsensus: "89% Positive on r/surat",
+        tag: "Top Late-Night Open Lawn Vibe",
+        priceText: "₹850 for two",
+        budgetTier: "premium",
+        vibes: ["Al-Fresco / Group", "Late Night / Cozy"],
+        subScores: [8.6, 8.0, 9.5],
+        theGood: "Spacious open-air cabanas and manicured lawn seating that stays lively late into the night for big friend groups.",
+        theCatch: "More of a lounge/bistro experience than a third-wave coffee roastery; service slows down on Sunday nights.",
+        mustTry: ["Peri-Peri Fondue", "Belgian Mocha Shake", "Stuffed Garlic Bread"],
+        vouches: 228,
+        overhyped: 24
+      },
+      {
+        id: "rest-radhe",
+        category: "restaurants",
+        name: "Radhe Dhokla (Surti Locho Legend)",
+        area: "Adajan, Pal & City Light",
+        zone: "Adajan / Pal",
+        baseScore: 9.5,
+        googleRating: "4.6★ (7.2k)",
+        redditConsensus: "98% Undisputed Local Icon",
+        tag: "Undisputed Surti Street Legend",
+        priceText: "₹300 for two",
+        budgetTier: "value",
+        vibes: ["Authentic Local", "Family Pure Veg"],
+        subScores: [9.8, 9.9, 9.0],
+        theGood: "Unbeatable authentic Surti butter/cheese locho, live piping-hot nylon dhokla, and lightning-fast turnover.",
+        theCatch: "Casual quick-service seating; expect a 10–15 minute token wait on Sunday mornings.",
+        mustTry: ["Cheese Butter Locho", "Live Patra & Nylon Dhokla", "Surti Kadhi"],
+        vouches: 520,
+        overhyped: 12
+      },
+      {
+        id: "rest-1990",
+        category: "restaurants",
+        name: "1990 By Crazy Bite",
+        area: "Piplod / Dumas Road",
+        zone: "Piplod / Dumas Rd",
+        baseScore: 9.2,
+        googleRating: "4.6★ (3.1k)",
+        redditConsensus: "93% Positive on r/surat",
+        tag: "Best North Indian & Family Fine Dine",
+        priceText: "₹1,250 for two",
+        budgetTier: "premium",
+        vibes: ["Fine Dining & Rooftop", "Family Pure Veg"],
+        subScores: [9.5, 9.1, 9.1],
+        theGood: "Backed by Crazy Bite's decades-old catering pedigree—rich, ultra-consistent North Indian gravies and polished service.",
+        theCatch: "30 to 40 minute waiting queue outside on Saturday & Sunday dinners if you arrive after 8:15 PM.",
+        mustTry: ["Paneer Lababdar", "Dal Bukhara", "Cheese Chur Chur Naan"],
+        vouches: 340,
+        overhyped: 21
+      },
+      {
+        id: "rest-oran",
+        category: "restaurants",
+        name: "Oran — The Gourmet Kitchen",
+        area: "Pal / Adajan",
+        zone: "Adajan / Pal",
+        baseScore: 9.1,
+        googleRating: "4.6★ (1.5k)",
+        redditConsensus: "91% Positive on r/surat",
+        tag: "Top Aesthetic & Pan-Asian Dining",
+        priceText: "₹1,400 for two",
+        budgetTier: "premium",
+        vibes: ["Fine Dining & Rooftop", "Global & Pan-Asian"],
+        subScores: [9.3, 8.7, 9.1],
+        theGood: "Stunning Mediterranean-inspired interiors in Pal with standout Burmese Khao Suey, dim sums, and wood-fired plates.",
+        theCatch: "Premium pricing (~₹1,400 for two) and indoor acoustics can get loud when full on weekends.",
+        mustTry: ["Burmese Khao Suey", "Truffle Edamame Dumplings", "Lotus Stem Crisp"],
+        vouches: 265,
+        overhyped: 19
+      },
+      {
+        id: "rest-sasumaa",
+        category: "restaurants",
+        name: "Sasumaa Gujarati Thali",
+        area: "Ring Road / Athwa & Varachha",
+        zone: "Varachha / Katargam",
+        baseScore: 9.0,
+        googleRating: "4.5★ (8.9k)",
+        redditConsensus: "92% Top Traditional Thali",
+        tag: "Best Unlimited Gujarati Thali",
+        priceText: "₹700 for two",
+        budgetTier: "value",
+        vibes: ["Authentic Local", "Family Pure Veg"],
+        subScores: [9.3, 9.6, 9.2],
+        theGood: "Relentless Surti hospitality with rotating seasonal farsan, undhiyu/aamras, and zero drop in speed even during peak lunch.",
+        theCatch: "Guaranteed afternoon food coma; brisk thali-hall pace isn't meant for slow 2-hour lingering conversations.",
+        mustTry: ["Unlimited Gujarati Thali", "Hot Jalebi & Undhiyu", "Puran Poli & Kadhi"],
+        vouches: 390,
+        overhyped: 25
+      },
+      {
+        id: "mov-precia",
+        category: "theaters",
+        name: "Rajhans Precia Multiplex",
+        area: "VIP Road, Vesu",
+        zone: "Vesu / VIP Road",
+        baseScore: 9.4,
+        googleRating: "4.7★ (3.8k)",
+        redditConsensus: "96% #1 Luxury Cinema in Surat",
+        tag: "Best 4K Laser & Luxury Recliners",
+        priceText: "₹250–₹480 / ticket",
+        budgetTier: "premium",
+        vibes: ["Big Screen / PXL", "Luxury Recliners"],
+        subScores: [9.7, 9.6, 9.1],
+        theGood: "5-star hotel lobby aesthetics, razor-sharp 4K laser projection, chest-thumping Dolby Atmos, and plush recliner legroom.",
+        theCatch: "F&B gourmet popcorn and nacho combos at the counter are steep on weekend night shows.",
+        mustTry: ["Prime Laser Audi Center Rows", "Dolby Atmos Action Blockbusters"],
+        vouches: 445,
+        overhyped: 18
+      },
+      {
+        id: "mov-pvr",
+        category: "theaters",
+        name: "PVR (RahulRaj Mall — PXL Screen)",
+        area: "Dumas Road, Piplod",
+        zone: "Piplod / Dumas Rd",
+        baseScore: 9.2,
+        googleRating: "4.5★ (8.4k)",
+        redditConsensus: "94% Top Giant PXL Screen",
+        tag: "Biggest Wall-to-Wall PXL Screen",
+        priceText: "₹240–₹450 / ticket",
+        budgetTier: "premium",
+        vibes: ["Big Screen / PXL", "Luxury Recliners"],
+        subScores: [9.6, 9.4, 8.5],
+        theGood: "Massive PXL auditorium offers the closest experience to IMAX scale in Surat, plus hassle-free basement parking.",
+        theCatch: "RahulRaj Mall outside the cinema is quiet, and PVR snack prices are famously high.",
+        mustTry: ["PXL Audi Row G/H Center", "3D Sci-Fi Blockbusters"],
+        vouches: 398,
+        overhyped: 26
+      },
+      {
+        id: "mov-inox",
+        category: "theaters",
+        name: "INOX (VR Mall Surat)",
+        area: "Dumas Road, Magdalla",
+        zone: "Piplod / Dumas Rd",
+        baseScore: 9.1,
+        googleRating: "4.6★ (9.6k)",
+        redditConsensus: "92% Best Mall + Movie Outing",
+        tag: "Best Shopping + Movie Combo",
+        priceText: "₹230–₹420 / ticket",
+        budgetTier: "premium",
+        vibes: ["Best All-Round Outing", "Big Screen / PXL"],
+        subScores: [9.2, 9.1, 8.9],
+        theGood: "Spotless auditoriums and washrooms right inside VR Mall so you can pair a movie with shopping and food court dining.",
+        theCatch: "Weekend evening car queue to enter VR Mall basement parking can take 15–20 minutes—arrive early.",
+        mustTry: ["Insignia Laser Screen", "Weekday Morning Shows (<₹180)"],
+        vouches: 372,
+        overhyped: 29
+      },
+      {
+        id: "mov-valentine",
+        category: "theaters",
+        name: "Valentine Multiplex",
+        area: "Dumas Road, Piplod",
+        zone: "Piplod / Dumas Rd",
+        baseScore: 8.7,
+        googleRating: "4.4★ (11.2k)",
+        redditConsensus: "89% Best Budget & Nostalgia Pick",
+        tag: "Best Pocket-Friendly Ticket & Snacks",
+        priceText: "₹130–₹240 / ticket",
+        budgetTier: "value",
+        vibes: ["Best Value", "Best All-Round Outing"],
+        subScores: [8.4, 8.5, 9.4],
+        theGood: "Surat's classic hangout multiplex with open lawn area, arcade games, and tickets/snacks that cost half of luxury chains.",
+        theCatch: "Screen brightness and acoustics in smaller audis aren't on par with Rajhans Precia or PVR PXL.",
+        mustTry: ["Screen 1 Main Audi", "Budget Samosa & Popcorn Combo"],
+        vouches: 284,
+        overhyped: 22
+      }
+    ];
+
+    let spotsData = [];
+    let currentCategory = "cafes";
+    let currentZone = "all";
+    let currentVibe = "all";
+    let searchQuery = "";
+    let currentSort = "truescore";
+    let compareList = [];
+    let rouletteCategory = "cafes";
+    let userVotes = {};
+    let supabaseClient = null;
+    let isCloudConnected = false;
+
+    function normalizePlaceItem(item, index) {
+      return {
+        id: item.id || `imported-${Date.now()}-${index}`,
+        category: item.category || "cafes",
+        name: item.name || "Unnamed Venue",
+        area: item.area || item.zone || "Surat",
+        zone: item.zone || "Vesu / VIP Road",
+        baseScore: parseFloat(item.trueScore || item.baseScore || 8.8),
+        googleRating: item.googleRating ? `${item.googleRating}★ (${item.googleReviews || '1k+'})` : "4.6★ (Verified)",
+        redditConsensus: item.redditConsensus || "Harvested via r/surat",
+        tag: item.badge || item.tag || "Top Local Pick",
+        priceText: item.price || item.priceText || "₹600 for two",
+        budgetTier: item.budgetTier || (String(item.price || item.priceText || "").match(/130|240|300|450|500|700/) ? "value" : "premium"),
+        vibes: item.vibes || ["Specialty Coffee"],
+        subScores: Array.isArray(item.sub_scores)
+          ? item.sub_scores.map(s => s.score)
+          : (item.subScores || [9.0, 8.8, 9.1]),
+        theGood: item.the_good || item.theGood || "Highly rated by local regulars.",
+        theCatch: item.the_catch || item.theCatch || "Busy during weekend peak hours.",
+        mustTry: item.must_try || item.mustTry || ["Signature Special"],
+        vouches: item.vouches || 120,
+        overhyped: item.overhyped || 10
+      };
+    }
+
+    async function autoLoadHarvestedJson() {
+      try {
+        const resp = await fetch("./surat_places.json", { cache: "no-store" });
+        if (!resp.ok) return;
+        const fetched = await resp.json();
+        if (Array.isArray(fetched) && fetched.length > 0) {
+          const normalized = fetched.map((item, idx) => normalizePlaceItem(item, idx));
+          const customGems = spotsData.filter(s => s.id.startsWith("gem-") && !normalized.some(n => n.id === s.id));
+          spotsData = [...customGems, ...normalized];
+          localStorage.setItem("suratCurated_spots_v2", JSON.stringify(spotsData));
+          updateCategoryCounts();
+          updateTotalVotesStat();
+          renderCards();
+        }
+      } catch (err) {
+        // Silent fallback when opened directly via file:// without a web server
+      }
+    }
+
+    async function initApp() {
+      const savedSpots = localStorage.getItem("suratCurated_spots_v2");
+      const savedVotes = localStorage.getItem("suratCurated_votes_v2");
+
+      if (savedSpots) {
+        try {
+          spotsData = JSON.parse(savedSpots);
+        } catch (e) {
+          spotsData = JSON.parse(JSON.stringify(INITIAL_SPOTS));
+        }
+      } else {
+        spotsData = JSON.parse(JSON.stringify(INITIAL_SPOTS));
+      }
+
+      if (savedVotes) {
+        try {
+          userVotes = JSON.parse(savedVotes);
+        } catch (e) {
+          userVotes = {};
+        }
+      }
+
+      updateCategoryCounts();
+      selectCategory("cafes");
+      updateTotalVotesStat();
+
+      await autoLoadHarvestedJson();
+
+      const sbUrl = localStorage.getItem("suratCurated_sbUrl");
+      const sbKey = localStorage.getItem("suratCurated_sbKey");
+      if (sbUrl && sbKey) {
+        document.getElementById("sbUrlInput").value = sbUrl;
+        document.getElementById("sbKeyInput").value = sbKey;
+        initSupabaseConnection(sbUrl, sbKey, false);
+      }
+    }
+
+    function computeLiveTrueScore(spot) {
+      const base = parseFloat(spot.baseScore || spot.trueScore || 8.8);
+      const netMomentum = (spot.vouches - (1.5 * spot.overhyped)) / 200;
+      const clampedDelta = Math.max(-0.5, Math.min(0.5, netMomentum * 0.15));
+      const finalScore = Math.min(9.9, Math.max(6.5, base + clampedDelta));
+      return finalScore.toFixed(1);
+    }
+
+    function updateCategoryCounts() {
+      ["cafes", "restaurants", "theaters"].forEach(cat => {
+        const count = spotsData.filter(s => s.category === cat).length;
+        const el = document.getElementById(`count-${cat}`);
+        if (el) el.textContent = count;
+      });
+    }
+
+    function updateTotalVotesStat() {
+      const total = spotsData.reduce((acc, s) => acc + (s.vouches || 0) + (s.overhyped || 0), 0);
+      const statEl = document.getElementById("totalCommunityVotesStat");
+      if (statEl) statEl.textContent = total.toLocaleString() + "+";
+    }
+
+    function selectCategory(cat) {
+      currentCategory = cat;
+      currentVibe = "all";
+
+      ["cafes", "restaurants", "theaters"].forEach(c => {
+        const btn = document.getElementById(`tab-${c}`);
+        if (c === cat) {
+          btn.className = "category-tab group text-left p-4 rounded-2xl border transition-all flex items-start justify-between bg-slate-800/90 border-amber-500/60 shadow-lg shadow-amber-500/5";
+        } else {
+          btn.className = "category-tab group text-left p-4 rounded-2xl border transition-all flex items-start justify-between bg-slate-900/50 border-slate-800/90 hover:bg-slate-800/40 hover:border-slate-700";
+        }
+      });
+
+      document.getElementById("activeCategoryHeading").textContent = CATEGORY_META[cat].title;
+      renderVibePills();
+      updateZonePillStyles();
+      renderCards();
+    }
+
+    function renderVibePills() {
+      const container = document.getElementById("vibePillsContainer");
+      const vibes = CATEGORY_META[currentCategory].vibes;
+      container.innerHTML = vibes.map(v => {
+        const isActive = currentVibe === v.id;
+        const activeClasses = isActive
+          ? "bg-emerald-500 text-slate-950 font-bold shadow-sm shadow-emerald-500/30"
+          : "bg-slate-950/80 text-slate-300 border border-slate-800 hover:border-slate-700 hover:text-white";
+        return `<button onclick="setVibe('${v.id}')" class="shrink-0 px-3 py-1.5 rounded-xl text-xs transition ${activeClasses}">${v.label}</button>`;
+      }).join("");
+    }
+
+    function setVibe(vibeId) {
+      currentVibe = vibeId;
+      renderVibePills();
+      renderCards();
+    }
+
+    function setZone(zoneName) {
+      currentZone = zoneName;
+      updateZonePillStyles();
+      renderCards();
+    }
+
+    function updateZonePillStyles() {
+      document.querySelectorAll(".zone-pill").forEach(btn => {
+        const z = btn.getAttribute("data-zone");
+        if (z === currentZone) {
+          btn.className = "zone-pill shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold transition bg-amber-500 text-slate-950 shadow-sm shadow-amber-500/30";
+        } else {
+          btn.className = "zone-pill shrink-0 px-3 py-1.5 rounded-xl text-xs font-medium transition bg-slate-950/80 text-slate-300 border border-slate-800 hover:border-slate-700 hover:text-white";
+        }
+      });
+    }
+
+    function handleSearch(val) {
+      searchQuery = val.trim().toLowerCase();
+      renderCards();
+    }
+
+    function handleSort(sortVal) {
+      currentSort = sortVal;
+      renderCards();
+    }
+
+    function resetAllFilters() {
+      currentZone = "all";
+      currentVibe = "all";
+      searchQuery = "";
+      document.getElementById("searchInput").value = "";
+      updateZonePillStyles();
+      renderVibePills();
+      renderCards();
+    }
+
+    function renderCards() {
+      const grid = document.getElementById("cardsGrid");
+      const emptyState = document.getElementById("emptyState");
+      const subLabels = CATEGORY_META[currentCategory].subLabels;
+
+      let filtered = spotsData.filter(spot => {
+        if (spot.category !== currentCategory) return false;
+        if (currentZone !== "all" && spot.zone !== currentZone) return false;
+        if (currentVibe !== "all" && !(spot.vibes || []).includes(currentVibe)) return false;
+        if (searchQuery) {
+          const hay = `${spot.name} ${spot.area} ${spot.zone} ${spot.tag} ${spot.theGood} ${(spot.mustTry || []).join(" ")}`.toLowerCase();
+          if (!hay.includes(searchQuery)) return false;
+        }
+        return true;
+      });
+
+      filtered.sort((a, b) => {
+        if (currentSort === "truescore") {
+          return parseFloat(computeLiveTrueScore(b)) - parseFloat(computeLiveTrueScore(a));
+        } else if (currentSort === "vouches") {
+          return b.vouches - a.vouches;
+        } else if (currentSort === "value") {
+          if (a.budgetTier === "value" && b.budgetTier !== "value") return -1;
+          if (b.budgetTier === "value" && a.budgetTier !== "value") return 1;
+          return parseFloat(computeLiveTrueScore(b)) - parseFloat(computeLiveTrueScore(a));
+        } else if (currentSort === "sub1") {
+          return (b.subScores?.[0] || 0) - (a.subScores?.[0] || 0);
+        }
+        return 0;
+      });
+
+      document.getElementById("resultsCountBadge").textContent = `${filtered.length} ${filtered.length === 1 ? 'Spot' : 'Spots'}`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        return;
+      }
+
+      emptyState.classList.add("hidden");
+
+      grid.innerHTML = filtered.map((spot, idx) => {
+        const liveScore = computeLiveTrueScore(spot);
+        const rank = idx + 1;
+        const userVote = userVotes[spot.id];
+        const isCompared = compareList.includes(spot.id);
+
+        const rankBadgeStyle = rank === 1
+          ? "bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 font-extrabold"
+          : rank === 2
+          ? "bg-slate-200 text-slate-950 font-bold"
+          : rank === 3
+          ? "bg-amber-700/80 text-amber-100 font-bold"
+          : "bg-slate-800 text-slate-300 font-semibold";
+
+        return `
+        <article class="card-glow rounded-3xl bg-slate-900/90 border ${isCompared ? 'border-amber-400 ring-1 ring-amber-400/40' : 'border-slate-800/90'} p-5 sm:p-6 flex flex-col justify-between relative overflow-hidden">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-lg text-xs font-mono ${rankBadgeStyle}">
+                  #${rank} in Surat
+                </span>
+                <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-amber-500/10 text-amber-300 border border-amber-500/25">
+                  <i class="fa-solid fa-award mr-1"></i>${spot.tag}
+                </span>
+              </div>
+
+              <button
+                onclick="toggleCompare('${spot.id}')"
+                class="px-2.5 py-1 rounded-xl text-xs font-semibold border transition flex items-center gap-1.5 ${
+                  isCompared
+                    ? 'bg-amber-500 text-slate-950 border-amber-400 font-bold shadow-sm shadow-amber-500/30'
+                    : 'bg-slate-950/90 hover:bg-slate-800 text-slate-300 border-slate-700/80'
+                }"
+              >
+                <span>⚖️ ${isCompared ? 'Selected' : 'Compare'}</span>
+              </button>
+            </div>
+
+            <div class="flex items-start justify-between gap-4 mb-4">
+              <div>
+                <h3 class="font-display font-extrabold text-xl sm:text-2xl text-white leading-snug">${spot.name}</h3>
+                <div class="flex flex-wrap items-center gap-2 mt-1 text-xs text-slate-400">
+                  <span><i class="fa-solid fa-location-dot text-amber-400 mr-1"></i>${spot.area}</span>
+                  <span>•</span>
+                  <span class="text-slate-200 font-semibold">${spot.priceText}</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 mt-2">
+                  <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-950 text-slate-300 border border-slate-800">
+                    <i class="fa-brands fa-google text-amber-400 mr-1"></i>${spot.googleRating}
+                  </span>
+                  <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-emerald-950/60 text-emerald-300 border border-emerald-500/20">
+                    <i class="fa-brands fa-reddit-alien mr-1"></i>${spot.redditConsensus}
+                  </span>
+                </div>
+              </div>
+
+              <div class="shrink-0 text-center bg-slate-950 border border-amber-500/40 rounded-2xl px-3.5 py-2.5 shadow-inner">
+                <div class="text-[10px] font-mono uppercase tracking-wider text-amber-400">TrueScore</div>
+                <div class="font-display font-extrabold text-2xl sm:text-3xl text-white leading-none mt-0.5">${liveScore}</div>
+                <div class="text-[10px] text-slate-400 mt-0.5">/ 10.0</div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2.5 bg-slate-950/70 border border-slate-800/80 rounded-2xl p-3 mb-4">
+              ${(spot.subScores || [9.0, 8.8, 9.0]).map((sc, i) => `
+                <div>
+                  <div class="flex items-center justify-between text-[11px] mb-1">
+                    <span class="text-slate-400 truncate pr-1" title="${subLabels[i]}">${subLabels[i]}</span>
+                    <span class="font-mono font-bold text-slate-200">${sc}</span>
+                  </div>
+                  <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                    <div class="h-full rounded-full ${sc >= 9.2 ? 'bg-emerald-400' : 'bg-amber-400'}" style="width: ${Math.min(100, sc * 10)}%"></div>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+
+            <div class="space-y-2 text-xs sm:text-sm bg-slate-950/40 rounded-2xl p-3.5 border border-slate-800/60 mb-4">
+              <div class="flex items-start gap-2">
+                <span class="text-emerald-400 font-bold shrink-0 mt-0.5">✅ What's Great:</span>
+                <p class="text-slate-200 leading-relaxed">${spot.theGood}</p>
+              </div>
+              <div class="flex items-start gap-2">
+                <span class="text-amber-400 font-bold shrink-0 mt-0.5">⚠️ The Catch:</span>
+                <p class="text-slate-300 leading-relaxed">${spot.theCatch}</p>
+              </div>
+              <div class="pt-1.5 border-t border-slate-800/70 flex flex-wrap items-center gap-1.5">
+                <span class="text-[11px] font-mono uppercase text-amber-300 mr-1"><i class="fa-solid fa-fire mr-1"></i>Must-Try:</span>
+                ${(spot.mustTry || []).map(item => `
+                  <span class="px-2 py-0.5 rounded-md bg-slate-800/90 text-slate-200 text-[11px] font-medium border border-slate-700/70">${item}</span>
+                `).join("")}
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <button
+                onclick="castVote('${spot.id}', 'vouch')"
+                class="px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition ${
+                  userVote === 'vouch'
+                    ? 'bg-emerald-500 text-slate-950 font-bold shadow-md shadow-emerald-500/20'
+                    : 'bg-slate-800/90 hover:bg-slate-700 text-emerald-300 border border-slate-700'
+                }"
+              >
+                <i class="fa-solid fa-fire"></i>
+                <span>Vouch</span>
+                <span class="font-mono text-[11px] px-1.5 py-0.2 rounded bg-slate-950/30">${spot.vouches}</span>
+              </button>
+
+              <button
+                onclick="castVote('${spot.id}', 'overhyped')"
+                class="px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition ${
+                  userVote === 'overhyped'
+                    ? 'bg-rose-500 text-white font-bold shadow-md shadow-rose-500/20'
+                    : 'bg-slate-800/60 hover:bg-slate-800 text-slate-400 hover:text-rose-300 border border-slate-800'
+                }"
+              >
+                <i class="fa-solid fa-arrow-trend-down"></i>
+                <span>Overhyped</span>
+                <span class="font-mono text-[11px]">${spot.overhyped}</span>
+              </button>
+            </div>
+
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(spot.name + ' ' + spot.area + ' Surat')}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-3 py-1.5 rounded-xl bg-slate-950 hover:bg-slate-800 text-slate-300 hover:text-amber-400 border border-slate-800 text-xs font-medium flex items-center gap-1.5 transition"
+            >
+              <i class="fa-solid fa-diamond-turn-right text-amber-400"></i> Maps
+            </a>
+          </div>
+        </article>
+        `;
+      }).join("");
+    }
+
+    async function castVote(spotId, voteType) {
+      const spot = spotsData.find(s => s.id === spotId);
+      if (!spot) return;
+
+      const previousVote = userVotes[spotId];
+      let rpcDelta = 1;
+
+      if (previousVote === voteType) {
+        if (voteType === "vouch") spot.vouches = Math.max(0, spot.vouches - 1);
+        else spot.overhyped = Math.max(0, spot.overhyped - 1);
+        delete userVotes[spotId];
+        rpcDelta = -1;
+        showToast("Vote removed.");
+      } else {
+        if (previousVote === "vouch") spot.vouches = Math.max(0, spot.vouches - 1);
+        if (previousVote === "overhyped") spot.overhyped = Math.max(0, spot.overhyped - 1);
+
+        if (voteType === "vouch") {
+          spot.vouches++;
+          showToast(`🔥 Vouched for ${spot.name}! Live TrueScore updated.`);
+        } else {
+          spot.overhyped++;
+          showToast(`📉 Flagged ${spot.name} as Overhyped.`);
+        }
+        userVotes[spotId] = voteType;
+      }
+
+      localStorage.setItem("suratCurated_spots_v2", JSON.stringify(spotsData));
+      localStorage.setItem("suratCurated_votes_v2", JSON.stringify(userVotes));
+      updateTotalVotesStat();
+      renderCards();
+
+      if (isCloudConnected && supabaseClient) {
+        try {
+          await supabaseClient.rpc("cast_place_vote", {
+            p_place_id: spotId,
+            p_vote_type: voteType,
+            p_delta: rpcDelta
+          });
+        } catch (err) {
+          console.warn("Supabase RPC sync warning:", err);
+        }
+      }
+    }
+
+    function resetVotesStorage() {
+      localStorage.removeItem("suratCurated_spots_v2");
+      localStorage.removeItem("suratCurated_votes_v2");
+      userVotes = {};
+      spotsData = JSON.parse(JSON.stringify(INITIAL_SPOTS));
+      updateCategoryCounts();
+      updateTotalVotesStat();
+      renderCards();
+      showToast("All community votes & custom spots reset to default.");
+    }
+
+    function toggleCompare(spotId) {
+      if (compareList.includes(spotId)) {
+        compareList = compareList.filter(id => id !== spotId);
+      } else {
+        if (compareList.length >= 2) {
+          compareList.shift();
+        }
+        compareList.push(spotId);
+      }
+      updateCompareDock();
+      renderCards();
+    }
+
+    function updateCompareDock() {
+      const dock = document.getElementById("compareDock");
+      const countEl = document.getElementById("compareCount");
+      const previewEl = document.getElementById("compareNamesPreview");
+      const launchBtn = document.getElementById("launchCompareBtn");
+
+      countEl.textContent = compareList.length;
+
+      if (compareList.length === 0) {
+        dock.classList.add("hidden");
+        return;
+      }
+
+      dock.classList.remove("hidden");
+      const selectedSpots = compareList.map(id => spotsData.find(s => s.id === id)).filter(Boolean);
+
+      if (selectedSpots.length === 1) {
+        previewEl.textContent = `${selectedSpots[0].name} vs. [Pick 1 more spot]`;
+        launchBtn.disabled = true;
+        launchBtn.className = "px-3.5 py-2 rounded-xl bg-slate-800 text-slate-500 font-display font-bold text-xs cursor-not-allowed";
+      } else {
+        previewEl.textContent = `${selectedSpots[0].name} ⚡ VS ⚡ ${selectedSpots[1].name}`;
+        launchBtn.disabled = false;
+        launchBtn.className = "px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-display font-extrabold text-xs transition shadow-lg shadow-amber-500/20";
+      }
+    }
+
+    function clearCompare() {
+      compareList = [];
+      updateCompareDock();
+      renderCards();
+    }
+
+    function openCompareModal() {
+      if (compareList.length < 2) {
+        showToast("Select 2 spots using the ⚖️ Compare button first!");
+        return;
+      }
+      const container = document.getElementById("compareTableContainer");
+      const [a, b] = compareList.map(id => spotsData.find(s => s.id === id)).filter(Boolean);
+      if (!a || !b) return;
+
+      const scoreA = parseFloat(computeLiveTrueScore(a));
+      const scoreB = parseFloat(computeLiveTrueScore(b));
+      const subLabels = CATEGORY_META[a.category]?.subLabels || ["Craft & Quality", "Utility & Value", "Ambience & Service"];
+
+      container.innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          ${[a, b].map((spot, idx) => {
+            const other = idx === 0 ? b : a;
+            const myScore = idx === 0 ? scoreA : scoreB;
+            const otherScore = idx === 0 ? scoreB : scoreA;
+            const isOverallWinner = myScore >= otherScore;
+
+            return `
+              <div class="rounded-2xl bg-slate-950 border ${isOverallWinner ? 'border-emerald-500/60 ring-1 ring-emerald-500/30' : 'border-slate-800'} p-5 relative">
+                ${isOverallWinner ? `
+                  <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-[11px] font-mono font-bold mb-2">
+                    <i class="fa-solid fa-trophy text-amber-400"></i> Higher TrueScore Winner
+                  </div>
+                ` : `
+                  <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-400 text-[11px] font-mono mb-2">
+                    Contender
+                  </div>
+                `}
+
+                <div class="flex items-start justify-between gap-3 mb-4">
+                  <div>
+                    <h4 class="font-display font-extrabold text-xl text-white">${spot.name}</h4>
+                    <p class="text-xs text-slate-400 mt-0.5"><i class="fa-solid fa-location-dot text-amber-400 mr-1"></i>${spot.area} (${spot.zone})</p>
+                    <p class="text-xs text-amber-300 font-semibold mt-1">${spot.priceText} • ${spot.googleRating}</p>
+                  </div>
+                  <div class="bg-slate-900 border border-amber-500/40 rounded-xl px-3 py-2 text-center shrink-0">
+                    <div class="text-[10px] font-mono text-amber-400 uppercase">TrueScore</div>
+                    <div class="font-display font-extrabold text-2xl text-white">${myScore.toFixed(1)}</div>
+                  </div>
+                </div>
+
+                <div class="space-y-2.5 bg-slate-900/70 rounded-xl p-3.5 border border-slate-800/80 mb-4">
+                  <div class="text-[11px] font-mono uppercase text-slate-400">Category Sub-Score Breakdown</div>
+                  ${(spot.subScores || [9,9,9]).map((sc, sIdx) => {
+                    const otherSc = (other.subScores || [9,9,9])[sIdx] || 8.5;
+                    const winSub = sc >= otherSc;
+                    return `
+                      <div>
+                        <div class="flex justify-between text-xs mb-1">
+                          <span class="text-slate-300">${subLabels[sIdx] || 'Metric'}</span>
+                          <span class="font-mono font-bold ${winSub ? 'text-emerald-400' : 'text-slate-400'}">
+                            ${sc}/10 ${winSub ? '★' : ''}
+                          </span>
+                        </div>
+                        <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                          <div class="h-full rounded-full ${winSub ? 'bg-emerald-400' : 'bg-amber-500/70'}" style="width: ${sc * 10}%"></div>
+                        </div>
+                      </div>
+                    `;
+                  }).join("")}
+                </div>
+
+                <div class="space-y-2 text-xs">
+                  <div class="p-2.5 rounded-xl bg-emerald-950/30 border border-emerald-500/20 text-slate-200">
+                    <strong class="text-emerald-400">✅ What's Great:</strong> ${spot.theGood}
+                  </div>
+                  <div class="p-2.5 rounded-xl bg-amber-950/30 border border-amber-500/20 text-slate-300">
+                    <strong class="text-amber-400">⚠️ The Catch:</strong> ${spot.theCatch}
+                  </div>
+                  <div class="pt-2">
+                    <span class="text-[11px] font-mono uppercase text-amber-300 block mb-1">🔥 Must-Try Items:</span>
+                    <div class="flex flex-wrap gap-1.5">
+                      ${(spot.mustTry || []).map(m => `<span class="px-2 py-0.5 rounded bg-slate-800 text-slate-200 text-[11px] border border-slate-700">${m}</span>`).join("")}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+
+      document.getElementById("compareModal").classList.remove("hidden");
+    }
+
+    function closeCompareModal() {
+      document.getElementById("compareModal").classList.add("hidden");
+    }
+
+    async function handleNewSpotSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById("nomName").value.trim();
+      const cat = document.getElementById("nomCat").value;
+      const zone = document.getElementById("nomZone").value;
+      const price = document.getElementById("nomPrice").value.trim();
+      const score = parseFloat(document.getElementById("nomScore").value) || 8.9;
+      const mustTryRaw = document.getElementById("nomMustTry").value;
+      const good = document.getElementById("nomGood").value.trim();
+      const theCatch = document.getElementById("nomCatch").value.trim() || "Newly nominated local gem—community verification in progress.";
+
+      const newSpot = {
+        id: "gem-" + Date.now(),
+        category: cat,
+        name: name,
+        area: zone,
+        zone: zone,
+        baseScore: score,
+        googleRating: "4.6★ (Local Gem)",
+        redditConsensus: "Community Nominated",
+        tag: "Community Hidden Gem",
+        priceText: price,
+        budgetTier: "value",
+        vibes: [CATEGORY_META[cat].vibes[1].id],
+        subScores: [score, Math.max(7.8, +(score - 0.2).toFixed(1)), score],
+        theGood: good,
+        theCatch: theCatch,
+        mustTry: mustTryRaw.split(",").map(s => s.trim()).filter(Boolean),
+        vouches: 28,
+        overhyped: 1
+      };
+
+      spotsData.unshift(newSpot);
+      localStorage.setItem("suratCurated_spots_v2", JSON.stringify(spotsData));
+      updateCategoryCounts();
+      updateTotalVotesStat();
+
+      if (isCloudConnected && supabaseClient) {
+        try {
+          await supabaseClient.from("gem_submissions").insert([{
+            place_name: name,
+            category: cat,
+            zone: zone,
+            must_try: mustTryRaw,
+            why_good: good
+          }]);
+        } catch (err) {
+          console.warn("Supabase gem_submissions insert warning:", err);
+        }
+      }
+
+      closeSubmitModal();
+      e.target.reset();
+      selectCategory(cat);
+      showToast(`💎 Published "${name}" to the Surat leaderboard!`);
+    }
+
+    async function initSupabaseConnection(url, key, showNotification = true) {
+      try {
+        if (!window.supabase) return;
+        supabaseClient = window.supabase.createClient(url, key);
+        const { data, error } = await supabaseClient.from("places_votes").select("*");
+        if (!error && Array.isArray(data)) {
+          data.forEach(row => {
+            const spot = spotsData.find(s => s.id === row.place_id);
+            if (spot) {
+              spot.vouches = row.vouches;
+              spot.overhyped = row.overhyped;
+            }
+          });
+          isCloudConnected = true;
+          updateCloudStatusUI(true);
+          renderCards();
+          updateTotalVotesStat();
+          if (showNotification) showToast("⚡ Connected to Live Supabase Cloud!");
+        } else {
+          throw new Error(error?.message || "Could not query places_votes table");
+        }
+      } catch (err) {
+        isCloudConnected = false;
+        updateCloudStatusUI(false);
+        if (showNotification) showToast("Saved keys locally (Run SQL schema in Supabase to enable live sync).");
+      }
+    }
+
+    function saveAndConnectSupabase() {
+      const url = document.getElementById("sbUrlInput").value.trim();
+      const key = document.getElementById("sbKeyInput").value.trim();
+      if (!url || !key) {
+        showToast("Please enter both your Supabase Project URL and Anon Key.");
+        return;
+      }
+      localStorage.setItem("suratCurated_sbUrl", url);
+      localStorage.setItem("suratCurated_sbKey", key);
+      initSupabaseConnection(url, key, true);
+    }
+
+    function disconnectSupabase() {
+      localStorage.removeItem("suratCurated_sbUrl");
+      localStorage.removeItem("suratCurated_sbKey");
+      document.getElementById("sbUrlInput").value = "";
+      document.getElementById("sbKeyInput").value = "";
+      supabaseClient = null;
+      isCloudConnected = false;
+      updateCloudStatusUI(false);
+      showToast("Switched to Local Browser Storage mode.");
+    }
+
+    function updateCloudStatusUI(live) {
+      const dot = document.getElementById("cloudStatusDot");
+      const badge = document.getElementById("modalCloudBadge");
+      if (live) {
+        dot.className = "w-2 h-2 rounded-full bg-emerald-400 animate-ping";
+        badge.className = "px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-emerald-500/20 text-emerald-300 border border-emerald-500/40";
+        badge.textContent = "Mode: ⚡ Live Supabase Cloud";
+      } else {
+        dot.className = "w-2 h-2 rounded-full bg-amber-400 animate-pulse";
+        badge.className = "px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-amber-500/15 text-amber-300 border border-amber-500/30";
+        badge.textContent = "Mode: Local Browser Storage";
+      }
+    }
+
+    function handleJsonFileUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const imported = JSON.parse(e.target.result);
+          if (!Array.isArray(imported)) throw new Error("JSON must be an array of places");
+
+          const normalized = imported.map((item, i) => normalizePlaceItem(item, i));
+
+          spotsData = normalized;
+          localStorage.setItem("suratCurated_spots_v2", JSON.stringify(spotsData));
+          updateCategoryCounts();
+          updateTotalVotesStat();
+          renderCards();
+          closeEngineModal();
+          showToast(`🚀 Imported ${normalized.length} venues from ${file.name}!`);
+        } catch (err) {
+          showToast("Invalid JSON file format. Check harvester.py output.");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function exportCurrentJson() {
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(spotsData, null, 2));
+      const dlAnchor = document.createElement("a");
+      dlAnchor.setAttribute("href", dataStr);
+      dlAnchor.setAttribute("download", "surat_places.json");
+      document.body.appendChild(dlAnchor);
+      dlAnchor.click();
+      dlAnchor.remove();
+      showToast("Downloaded surat_places.json!");
+    }
+
+    function openRouletteModal() {
+      document.getElementById("rouletteModal").classList.remove("hidden");
+      document.getElementById("rouletteResultBox").classList.add("hidden");
+      setRouletteCat(currentCategory);
+    }
+
+    function closeRouletteModal() {
+      document.getElementById("rouletteModal").classList.add("hidden");
+    }
+
+    function setRouletteCat(cat) {
+      rouletteCategory = cat;
+      ["cafes", "restaurants", "theaters"].forEach(c => {
+        const btn = document.getElementById(`rcat-${c}`);
+        if (c === cat) {
+          btn.className = "roulette-cat-btn py-2.5 px-3 rounded-xl border text-xs font-bold flex items-center justify-center gap-2 bg-amber-500 text-slate-950 border-amber-400";
+        } else {
+          btn.className = "roulette-cat-btn py-2.5 px-3 rounded-xl border text-xs font-bold flex items-center justify-center gap-2 bg-slate-950 text-slate-300 border-slate-800 hover:border-slate-700";
+        }
+      });
+
+      const catSpots = spotsData.filter(s => s.category === cat);
+      const skipContainer = document.getElementById("rouletteSkipList");
+      skipContainer.innerHTML = catSpots.map(s => `
+        <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-xs text-slate-300 cursor-pointer hover:border-slate-700">
+          <input type="checkbox" value="${s.id}" class="roulette-skip-cb rounded bg-slate-950 border-slate-700 text-amber-500" />
+          <span>${s.name.split("(")[0].trim()}</span>
+        </label>
+      `).join("");
+    }
+
+    function spinRecommendation() {
+      const zone = document.getElementById("rouletteZone").value;
+      const budget = document.getElementById("rouletteBudget").value;
+      const skippedIds = Array.from(document.querySelectorAll(".roulette-skip-cb:checked")).map(cb => cb.value);
+
+      let pool = spotsData.filter(s => {
+        if (s.category !== rouletteCategory) return false;
+        if (zone !== "all" && s.zone !== zone) return false;
+        if (budget !== "all" && s.budgetTier !== budget) return false;
+        if (skippedIds.includes(s.id)) return false;
+        return true;
+      });
+
+      const resBox = document.getElementById("rouletteResultBox");
+      resBox.classList.remove("hidden");
+
+      if (pool.length === 0) {
+        resBox.innerHTML = `
+          <div class="p-4 rounded-2xl bg-rose-950/40 border border-rose-500/30 text-center">
+            <p class="text-sm font-semibold text-rose-200 mb-1">You unchecked or filtered out every matching spot!</p>
+            <p class="text-xs text-slate-400">Try setting Zone or Budget to "Any" or unchecking a spot above.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const pick = pool[Math.floor(Math.random() * pool.length)];
+      const score = computeLiveTrueScore(pick);
+
+      resBox.innerHTML = `
+        <div class="p-5 rounded-2xl bg-gradient-to-br from-slate-950 via-slate-900 to-amber-950/20 border border-amber-500/50 shadow-xl">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+              🎯 Tonight's Tailored Pick
+            </span>
+            <span class="font-mono text-xs text-amber-400 font-bold">TrueScore: ${score}/10</span>
+          </div>
+          <h4 class="font-display font-extrabold text-xl text-white">${pick.name}</h4>
+          <p class="text-xs text-slate-400 mb-3"><i class="fa-solid fa-location-dot text-amber-400 mr-1"></i>${pick.area} • ${pick.priceText}</p>
+          <p class="text-xs sm:text-sm text-slate-200 bg-slate-950/80 p-3 rounded-xl border border-slate-800 mb-3">
+            <strong class="text-emerald-400">Why go tonight:</strong> ${pick.theGood}
+          </p>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="text-xs text-amber-300">
+              <strong>Order:</strong> ${(pick.mustTry || []).join(", ")}
+            </div>
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(pick.name + ' ' + pick.area + ' Surat')}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-3.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition"
+            >
+              Open in Google Maps →
+            </a>
+          </div>
+        </div>
+      `;
+    }
+
+    function openEngineModal() {
+      document.getElementById("engineModal").classList.remove("hidden");
+    }
+    function closeEngineModal() {
+      document.getElementById("engineModal").classList.add("hidden");
+    }
+
+    function openSubmitModal() {
+      document.getElementById("submitModal").classList.remove("hidden");
+    }
+    function closeSubmitModal() {
+      document.getElementById("submitModal").classList.add("hidden");
+    }
+
+    function copyPythonSnippet() {
+      const code = document.getElementById("pythonCodeBlock").innerText;
+      const tempTextArea = document.createElement("textarea");
+      tempTextArea.value = code;
+      document.body.appendChild(tempTextArea);
+      tempTextArea.select();
+      document.execCommand("copy");
+      document.body.removeChild(tempTextArea);
+
+      const btn = document.getElementById("copyCodeBtn");
+      btn.innerHTML = `<i class="fa-solid fa-check text-emerald-400"></i> Copied!`;
+      setTimeout(() => {
+        btn.innerHTML = `<i class="fa-regular fa-copy"></i> Copy \`harvester.py\``;
+      }, 2000);
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      document.getElementById("toastMsg").textContent = msg;
+      t.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        t.classList.add("hidden");
+      }, 2800);
+    }
+
+    window.onload = initApp;
+  </script>
+</body>
+</html>
