@@ -79,10 +79,10 @@ def fetch_reddit_surat_chatter(place_name: str, limit: int = 6) -> str:
     return "\n".join(snippets) if snippets else "No specific Reddit complaints; rely on baseline review snippets."
 
 # =====================================================================
-# 4. EXPANDED SURAT SEED VENUES (15 Top Spots Across 3 Core Categories)
+# 4. EXPANDED SURAT SEED VENUES (24 Top Spots Across 8 Popular Areas)
 # =====================================================================
 SEED_PLACES = [
-    # --- CAFÉS ---
+    # --- CAFÉS (8 SPOTS) ---
     {
         "id": "cafe-meraki",
         "name": "Meraki The Coffee House",
@@ -95,6 +95,20 @@ SEED_PLACES = [
             "Best specialty coffee in Surat, their Vietnamese cold brew and V60 pour-overs are super consistent.",
             "Great place to bring a laptop on weekday afternoons. Fast Wi-Fi and plenty of plug points.",
             "Gets way too loud and crowded on Saturday evenings; parking outside SNS Platina on Vesu road is tough."
+        ]
+    },
+    {
+        "id": "cafe-tibco",
+        "name": "Tibco The Roastery",
+        "category": "cafes",
+        "zone": "Piplod / Dumas Rd",
+        "price_label": "₹450 for two",
+        "google_rating": 4.6,
+        "google_reviews": 2100,
+        "sample_google_reviews": [
+            "In-house roasted beans at honest everyday prices, brisk service, and a buzzing evening hangout culture.",
+            "Spanish Iced Latte and Roasted Hazelnut Frappe never miss.",
+            "Outdoor seating is warm during peak summer afternoons; limited indoor desk seating for long laptop sessions."
         ]
     },
     {
@@ -112,17 +126,17 @@ SEED_PLACES = [
         ]
     },
     {
-        "id": "cafe-tibco",
-        "name": "Tibco The Roastery",
+        "id": "cafe-zerogravity",
+        "name": "Zero Gravity Coffee",
         "category": "cafes",
-        "zone": "Piplod / Dumas Rd",
-        "price_label": "₹450 for two",
-        "google_rating": 4.6,
-        "google_reviews": 2100,
+        "zone": "Althan / Bhimrad",
+        "price_label": "₹550 for two",
+        "google_rating": 4.7,
+        "google_reviews": 1200,
         "sample_google_reviews": [
-            "In-house roasted beans at honest everyday prices, brisk service, and a buzzing evening hangout culture.",
-            "Spanish Iced Latte and Roasted Hazelnut Frappe never miss.",
-            "Outdoor seating is warm during peak summer afternoons; limited indoor desk seating for long laptop sessions."
+            "Minimalist aesthetic in Althan with serious espresso calibration, single-origin pour-overs, and peaceful afternoon seating.",
+            "Cranberry Espresso Tonic and Cortado are dialed in properly.",
+            "Food menu is focused on light bakes and sandwiches rather than full meals."
         ]
     },
     {
@@ -153,8 +167,36 @@ SEED_PLACES = [
             "Compact seating area fills up quickly on weekend evenings."
         ]
     },
+    {
+        "id": "cafe-demeet",
+        "name": "Cafe De Meet",
+        "category": "cafes",
+        "zone": "Ghod Dod / Parle Point",
+        "price_label": "₹550 for two",
+        "google_rating": 4.5,
+        "google_reviews": 1800,
+        "sample_google_reviews": [
+            "Central Parle Point location with cozy courtyard vibes, great iced teas, and hearty café comfort plates.",
+            "Classic hangout spot for college students and evening catch-ups.",
+            "Parking along Ghod Dod Road requires patience during evening shopping rush."
+        ]
+    },
+    {
+        "id": "cafe-livestory",
+        "name": "Livestory Coffee & Kitchen",
+        "category": "cafes",
+        "zone": "City Light / Athwa",
+        "price_label": "₹700 for two",
+        "google_rating": 4.6,
+        "google_reviews": 1300,
+        "sample_google_reviews": [
+            "Warm sunlit interiors in City Light with strong Wi-Fi, smooth flat whites, and solid sourdough toasts.",
+            "Great workspace café during weekdays.",
+            "Slightly pricier than quick-service coffee bars; weekend brunch tables have a short wait."
+        ]
+    },
 
-    # --- RESTAURANTS ---
+    # --- RESTAURANTS (8 SPOTS) ---
     {
         "id": "rest-radhe",
         "name": "Radhe Dhokla",
@@ -167,6 +209,20 @@ SEED_PLACES = [
             "Unbeatable authentic Surti butter/cheese locho, live piping-hot nylon dhokla, and lightning-fast turnover.",
             "Best value authentic Surti breakfast and snack institution in the city.",
             "Casual quick-service seating; expect a 10-15 minute token wait on Sunday mornings."
+        ]
+    },
+    {
+        "id": "rest-kansar",
+        "name": "Kansar Gujarati Thali",
+        "category": "restaurants",
+        "zone": "Ring Road / Nanpura",
+        "price_label": "₹750 for two",
+        "google_rating": 4.6,
+        "google_reviews": 9400,
+        "sample_google_reviews": [
+            "Decades-old gold standard for authentic Surti-Gujarati thali—freshly steamed farsan, seasonal undhiyu, and warm service.",
+            "Consistent heritage flavors near Ring Road.",
+            "Classic old-Surat building access; lunchtime queues peak around 1:15 PM."
         ]
     },
     {
@@ -198,6 +254,20 @@ SEED_PLACES = [
         ]
     },
     {
+        "id": "rest-gopallocho",
+        "name": "Gopal Locho",
+        "category": "restaurants",
+        "zone": "Ghod Dod / Parle Point",
+        "price_label": "₹250 for two",
+        "google_rating": 4.5,
+        "google_reviews": 6800,
+        "sample_google_reviews": [
+            "The legendary birthplace of Surti Locho—velvety steamed gram-flour texture topped with signature green chutney and sev.",
+            "Unmatched morning breakfast staple near Athwa Gate.",
+            "No-frills street-front setup; go before 11 AM for the freshest batch."
+        ]
+    },
+    {
         "id": "rest-sasumaa",
         "name": "Sasumaa Gujarati Thali",
         "category": "restaurants",
@@ -209,6 +279,20 @@ SEED_PLACES = [
             "Relentless Surti hospitality with rotating seasonal farsan, undhiyu, and zero drop in speed even during peak lunch.",
             "Generous unlimited thali portions at a very fair price.",
             "Brisk thali-hall pace isn't meant for slow 2-hour lingering conversations."
+        ]
+    },
+    {
+        "id": "rest-saffron",
+        "name": "Saffron Restaurant",
+        "category": "restaurants",
+        "zone": "Vesu / VIP Road",
+        "price_label": "₹1,150 for two",
+        "google_rating": 4.5,
+        "google_reviews": 3400,
+        "sample_google_reviews": [
+            "Dependable upscale dining on VIP Road with smoky tandoori platters, rich gravies, and spacious family tables.",
+            "Consistent Paneer Tikka Masala and Subz Dum Biryani.",
+            "Heavy weekend dinner rush on VIP Road; pre-booking saves 25 minutes."
         ]
     },
     {
@@ -226,7 +310,7 @@ SEED_PLACES = [
         ]
     },
 
-    # --- MOVIE THEATERS ---
+    # --- MOVIE THEATERS (8 SPOTS) ---
     {
         "id": "mov-precia",
         "name": "Rajhans Precia Multiplex",
@@ -270,17 +354,17 @@ SEED_PLACES = [
         ]
     },
     {
-        "id": "mov-valentine",
-        "name": "Valentine Multiplex",
+        "id": "mov-flamingo",
+        "name": "Rajhans Flamingo Multiplex",
         "category": "theaters",
-        "zone": "Piplod / Dumas Rd",
-        "price_label": "₹130–₹240 / ticket",
-        "google_rating": 4.4,
-        "google_reviews": 11200,
+        "zone": "Althan / Bhimrad",
+        "price_label": "₹210–₹390 / ticket",
+        "google_rating": 4.6,
+        "google_reviews": 2600,
         "sample_google_reviews": [
-            "Surat's classic hangout multiplex with open lawn area and tickets/snacks that cost half of luxury chains.",
-            "Best budget movie outing for students and families.",
-            "Screen brightness and acoustics in smaller audis aren't on par with Rajhans Precia or PVR PXL."
+            "Modern auditoriums with steep stadium sightlines, crisp laser projection, and smooth parking for Althan & Vesu crowds.",
+            "Very clean seats and strong Dolby Atmos sound.",
+            "Fewer surrounding shopping options compared to VR Mall."
         ]
     },
     {
@@ -295,6 +379,48 @@ SEED_PLACES = [
             "Most convenient multiplex for Adajan and Pal residents without crossing the river to Dumas Road.",
             "Good stadium seating sightlines and clean screens.",
             "Food court options in the mall are smaller compared to VR Mall."
+        ]
+    },
+    {
+        "id": "mov-loop",
+        "name": "Loop Cinema",
+        "category": "theaters",
+        "zone": "Varachha / Katargam",
+        "price_label": "₹170–₹320 / ticket",
+        "google_rating": 4.6,
+        "google_reviews": 2900,
+        "sample_google_reviews": [
+            "Surprising Dolby sound punch, spotless seats, and reasonable ticket pricing for Katargam and Varachha.",
+            "Cleanest modern cinema option in North/East Surat.",
+            "Traffic outside on Katargam main road peaks right after the 9 PM show lets out."
+        ]
+    },
+    {
+        "id": "mov-valentine",
+        "name": "Valentine Multiplex",
+        "category": "theaters",
+        "zone": "Piplod / Dumas Rd",
+        "price_label": "₹130–₹240 / ticket",
+        "google_rating": 4.4,
+        "google_reviews": 11200,
+        "sample_google_reviews": [
+            "Surat's classic hangout multiplex with open lawn area and tickets/snacks that cost half of luxury chains.",
+            "Best budget movie outing for students and families.",
+            "Screen brightness and acoustics in smaller audis aren't on par with Rajhans Precia or PVR PXL."
+        ]
+    },
+    {
+        "id": "mov-timecinema",
+        "name": "Time Cinema",
+        "category": "theaters",
+        "zone": "City Light / Athwa",
+        "price_label": "₹150–₹260 / ticket",
+        "google_rating": 4.4,
+        "google_reviews": 5100,
+        "sample_google_reviews": [
+            "Zero mall-maze hassle—park, grab affordable tickets and samosas, and walk straight into your seat in City Light.",
+            "Convenient central location near Ghod Dod Road.",
+            "Dual-screen scale without massive lobby lounges."
         ]
     }
 ]
@@ -379,7 +505,7 @@ def build_surat_leaderboard():
             "category": place["category"],
             "zone": place["zone"],
             "price": place["price_label"],
-            "budgetTier": "value" if any(k in place["price_label"] for k in ["130", "240", "300", "450", "500", "700"]) else "premium",
+            "budgetTier": "value" if any(k in place["price_label"] for k in ["130", "150", "170", "240", "250", "300", "450", "500", "550", "700", "750"]) else "premium",
             "trueScore": final_true_score,
             "googleRating": place["google_rating"],
             "googleReviews": place["google_reviews"],
@@ -392,7 +518,7 @@ def build_surat_leaderboard():
     with open("surat_places.json", "w", encoding="utf-8") as f:
         json.dump(enriched_places, f, indent=2, ensure_ascii=False)
     
-    print("\n[SUCCESS] Saved all 15 enriched Surat venues to surat_places.json!")
+    print("\n[SUCCESS] Saved all 24 enriched Surat venues to surat_places.json!")
 
 if __name__ == "__main__":
     build_surat_leaderboard()
