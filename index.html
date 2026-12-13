@@ -39,10 +39,14 @@
   </script>
 
   <style>
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
     body {
       background-color: #05070e;
       color: #f8fafc;
-      overflow-x: hidden;
       /* Subtle Surat Diamond-Facet Geometric Lattice Background */
       background-image: 
         radial-gradient(circle at 15% 0%, rgba(245, 158, 11, 0.08) 0%, transparent 45%),
@@ -120,15 +124,15 @@
 
   <!-- Sticky Top Navigation Bar -->
   <header class="sticky top-0 z-40 glass-nav">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2">
       <!-- Brand Identity with Diamond Emblem -->
-      <div class="flex items-center gap-3.5">
-        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-amber-300 via-amber-500 to-orange-600 flex items-center justify-center shadow-lg shadow-amber-500/25 diamond-emblem ml-1">
-          <span class="font-display font-extrabold text-slate-950 text-base sm:text-lg tracking-tighter">SC</span>
+      <div class="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
+        <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-amber-300 via-amber-500 to-orange-600 flex items-center justify-center shadow-lg shadow-amber-500/25 diamond-emblem ml-1 shrink-0">
+          <span class="font-display font-extrabold text-slate-950 text-sm sm:text-lg tracking-tighter">SC</span>
         </div>
-        <div class="pl-1">
+        <div class="pl-0.5 min-w-0">
           <div class="flex items-center gap-2">
-            <span class="font-display font-extrabold text-lg sm:text-2xl tracking-tight text-white">Surat<span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 to-orange-400">Curated</span></span>
+            <span class="font-display font-extrabold text-base sm:text-2xl tracking-tight text-white truncate">Surat<span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 to-orange-400">Curated</span></span>
             <span class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-0.5 text-[10px] font-mono font-bold uppercase tracking-widest bg-amber-500/10 text-amber-300 border border-amber-500/30 rounded-full">
               <span id="livePulseDot" class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span> GJ-05 GUIDE
             </span>
@@ -137,34 +141,36 @@
         </div>
       </div>
 
-      <!-- Clean Consumer Action Buttons -->
-      <div class="flex items-center gap-2 sm:gap-3">
-        <!-- How We Score (Clean Editorial Modal Trigger) -->
-        <button onclick="openMethodologyModal()" class="hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-slate-300 hover:text-amber-300 text-xs font-medium transition">
+      <!-- Clean Consumer Action Buttons (Mobile-Sized Touch Targets) -->
+      <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
+        <!-- How We Score -->
+        <button onclick="openMethodologyModal()" aria-label="How We Score" class="flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2 min-h-[38px] rounded-xl bg-white/[0.05] hover:bg-white/[0.08] border border-white/10 text-slate-300 hover:text-amber-300 text-xs font-medium transition">
           <i class="fa-solid fa-scale-balanced text-amber-400"></i>
-          <span>How We Score</span>
+          <span class="hidden md:inline">How We Score</span>
         </button>
 
         <!-- + Suggest Gem Button -->
-        <button onclick="openSubmitModal()" class="px-3 sm:px-4 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/35 text-emerald-300 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition">
+        <button onclick="openSubmitModal()" class="px-2.5 sm:px-4 py-2 min-h-[38px] rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/35 text-emerald-300 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition">
           <i class="fa-solid fa-gem text-emerald-400"></i>
-          <span>Suggest Gem</span>
+          <span class="sm:hidden">Gem</span>
+          <span class="hidden sm:inline">Suggest Gem</span>
         </button>
 
         <!-- Surprise Me / Roulette Button -->
-        <button onclick="openRouletteModal()" class="group rounded-xl bg-gradient-to-r from-amber-400 via-amber-500 to-orange-500 hover:from-amber-300 hover:to-orange-400 px-3.5 sm:px-4 py-2 flex items-center gap-1.5 text-xs sm:text-sm font-display font-extrabold text-slate-950 shadow-lg shadow-amber-500/25 transition-all">
+        <button onclick="openRouletteModal()" class="group rounded-xl bg-gradient-to-r from-amber-400 via-amber-500 to-orange-500 hover:from-amber-300 hover:to-orange-400 px-3 sm:px-4 py-2 min-h-[38px] flex items-center gap-1.5 text-xs sm:text-sm font-display font-extrabold text-slate-950 shadow-lg shadow-amber-500/25 transition-all">
           <i class="fa-solid fa-dice text-sm transition-transform group-hover:rotate-45"></i>
-          <span>Pick For Me</span>
+          <span class="sm:hidden">Pick</span>
+          <span class="hidden sm:inline">Pick For Me</span>
         </button>
       </div>
     </div>
   </header>
 
   <!-- Main Content Container -->
-  <main class="relative z-10 flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-7 pb-24">
+  <main class="relative z-10 flex-grow max-w-7xl w-full mx-auto px-3.5 sm:px-6 lg:px-8 pt-5 sm:pt-7 pb-24">
 
     <!-- Artistic Editorial Hero Section -->
-    <section class="mb-9 rounded-[28px] bg-gradient-to-br from-[#111729] via-[#0b101e] to-[#131424] border border-amber-500/20 p-6 sm:p-9 lg:p-10 relative overflow-hidden shadow-2xl">
+    <section class="mb-6 sm:mb-9 rounded-2xl sm:rounded-[28px] bg-gradient-to-br from-[#111729] via-[#0b101e] to-[#131424] border border-amber-500/20 p-4 sm:p-9 lg:p-10 relative overflow-hidden shadow-2xl">
       <!-- Decorative Artistic Orbs & Diamond Watermark -->
       <div class="absolute -right-12 -top-12 w-72 h-72 rounded-full bg-amber-500/10 blur-3xl pointer-events-none"></div>
       <div class="absolute -left-16 -bottom-16 w-72 h-72 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none"></div>
@@ -172,59 +178,59 @@
         <i class="fa-regular fa-gem text-[220px] text-amber-300"></i>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
-        <div class="lg:col-span-8 space-y-4">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-semibold tracking-wide">
-            <i class="fa-solid fa-sparkles text-amber-400"></i> Curated Across 8 Surat Neighborhoods • Updated Weekly
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 items-center relative z-10">
+        <div class="lg:col-span-8 space-y-3 sm:space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-[11px] sm:text-xs font-semibold tracking-wide">
+            <i class="fa-solid fa-sparkles text-amber-400"></i> 8 Surat Neighborhoods • Updated Weekly
           </div>
 
-          <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-[46px] text-white tracking-tight leading-[1.12]">
+          <h1 class="font-display font-extrabold text-[26px] sm:text-4xl lg:text-[46px] text-white tracking-tight leading-[1.15]">
             Skip the paid reels. Discover Surat’s <span class="font-serif italic font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-orange-400 to-emerald-300">truly iconic</span> spots.
           </h1>
 
-          <p class="text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed">
-            Every café, culinary legend, and cinema screen here is vetted through <span class="text-white font-semibold">Bayesian consensus math</span>, real <span class="font-mono text-amber-300 text-xs sm:text-sm bg-white/[0.06] px-2 py-0.5 rounded-md border border-white/10">r/surat</span> threads, and live local votes—with honest caveats upfront.
+          <p class="text-slate-300 text-xs sm:text-base max-w-2xl leading-relaxed">
+            Every café, culinary legend, and cinema screen here is vetted through <span class="text-white font-semibold">Bayesian consensus math</span>, real <span class="font-mono text-amber-300 text-[11px] sm:text-sm bg-white/[0.06] px-1.5 py-0.5 rounded-md border border-white/10">r/surat</span> threads, and live local votes—with honest caveats upfront.
           </p>
 
-          <!-- Quick Neighborhood Jump Chips -->
-          <div class="pt-1 flex flex-wrap items-center gap-2">
-            <span class="text-[11px] font-mono uppercase tracking-wider text-slate-400">Hot Hubs:</span>
-            <button onclick="quickJumpZone('Vesu / VIP Road')" class="text-xs px-2.5 py-1 rounded-lg bg-white/[0.05] hover:bg-amber-500/20 text-slate-200 hover:text-amber-300 border border-white/10 transition">Vesu & VIP Rd</button>
-            <button onclick="quickJumpZone('Piplod / Dumas Rd')" class="text-xs px-2.5 py-1 rounded-lg bg-white/[0.05] hover:bg-amber-500/20 text-slate-200 hover:text-amber-300 border border-white/10 transition">Piplod & Dumas</button>
-            <button onclick="quickJumpZone('Adajan / Pal')" class="text-xs px-2.5 py-1 rounded-lg bg-white/[0.05] hover:bg-amber-500/20 text-slate-200 hover:text-amber-300 border border-white/10 transition">Adajan & Pal</button>
-            <button onclick="quickJumpZone('Althan / Bhimrad')" class="text-xs px-2.5 py-1 rounded-lg bg-white/[0.05] hover:bg-amber-500/20 text-slate-200 hover:text-amber-300 border border-white/10 transition">Althan & Bhimrad</button>
-            <button onclick="quickJumpZone('Ghod Dod / Parle Point')" class="text-xs px-2.5 py-1 rounded-lg bg-white/[0.05] hover:bg-amber-500/20 text-slate-200 hover:text-amber-300 border border-white/10 transition">Ghod Dod & Parle Point</button>
+          <!-- Quick Neighborhood Jump Chips (Swipeable on Mobile) -->
+          <div class="pt-1 flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+            <span class="text-[11px] font-mono uppercase tracking-wider text-slate-400 shrink-0">Hot Hubs:</span>
+            <button onclick="quickJumpZone('Vesu / VIP Road')" class="shrink-0 text-xs px-2.5 py-1.5 rounded-lg bg-white/[0.05] hover:bg-amber-500/20 text-slate-200 hover:text-amber-300 border border-white/10 transition">Vesu & VIP Rd</button>
+            <button onclick="quickJumpZone('Piplod / Dumas Rd')" class="shrink-0 text-xs px-2.5 py-1.5 rounded-lg bg-white/[0.05] hover:bg-amber-500/20 text-slate-200 hover:text-amber-300 border border-white/10 transition">Piplod & Dumas</button>
+            <button onclick="quickJumpZone('Adajan / Pal')" class="shrink-0 text-xs px-2.5 py-1.5 rounded-lg bg-white/[0.05] hover:bg-amber-500/20 text-slate-200 hover:text-amber-300 border border-white/10 transition">Adajan & Pal</button>
+            <button onclick="quickJumpZone('Althan / Bhimrad')" class="shrink-0 text-xs px-2.5 py-1.5 rounded-lg bg-white/[0.05] hover:bg-amber-500/20 text-slate-200 hover:text-amber-300 border border-white/10 transition">Althan & Bhimrad</button>
+            <button onclick="quickJumpZone('Ghod Dod / Parle Point')" class="shrink-0 text-xs px-2.5 py-1.5 rounded-lg bg-white/[0.05] hover:bg-amber-500/20 text-slate-200 hover:text-amber-300 border border-white/10 transition">Ghod Dod & Parle Point</button>
           </div>
         </div>
 
-        <!-- Live Consensus Telemetry Card -->
-        <div class="lg:col-span-4 grid grid-cols-3 lg:grid-cols-1 gap-3 bg-slate-950/75 backdrop-blur-md p-4 sm:p-5 rounded-2xl border border-white/10">
-          <div class="flex items-center justify-between border-b border-white/[0.07] pb-3 last:border-none last:pb-0">
+        <!-- Live Consensus Telemetry Card (Responsive 3-Col Mobile / 1-Col Desktop) -->
+        <div class="lg:col-span-4 grid grid-cols-3 lg:grid-cols-1 gap-2 sm:gap-3 bg-slate-950/75 backdrop-blur-md p-3 sm:p-5 rounded-2xl border border-white/10">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between border-r lg:border-r-0 lg:border-b border-white/[0.07] pr-2 lg:pr-0 lg:pb-3">
             <div>
-              <p class="text-[10px] uppercase tracking-widest text-slate-400 font-mono">Reviews Filtered</p>
-              <p class="text-lg sm:text-2xl font-display font-extrabold text-white mt-0.5">68,400+</p>
+              <p class="text-[9px] sm:text-[10px] uppercase tracking-wider sm:tracking-widest text-slate-400 font-mono">Reviews</p>
+              <p class="text-sm sm:text-2xl font-display font-extrabold text-white mt-0.5">68.4k+</p>
             </div>
-            <span class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400">
+            <span class="hidden sm:flex w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/30 items-center justify-center text-amber-400">
               <i class="fa-brands fa-google text-base"></i>
             </span>
           </div>
 
-          <div class="flex items-center justify-between border-b border-white/[0.07] pb-3 last:border-none last:pb-0">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between border-r lg:border-r-0 lg:border-b border-white/[0.07] px-2 lg:px-0 lg:pb-3">
             <div>
-              <p class="text-[10px] uppercase tracking-widest text-slate-400 font-mono">Surti Zones</p>
-              <p class="text-lg sm:text-2xl font-display font-extrabold text-emerald-400 mt-0.5">8 Areas</p>
+              <p class="text-[9px] sm:text-[10px] uppercase tracking-wider sm:tracking-widest text-slate-400 font-mono">Surti Zones</p>
+              <p class="text-sm sm:text-2xl font-display font-extrabold text-emerald-400 mt-0.5">8 Areas</p>
             </div>
-            <span class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+            <span class="hidden sm:flex w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 items-center justify-center text-emerald-400">
               <i class="fa-solid fa-map-location-dot text-base"></i>
             </span>
           </div>
 
-          <div class="flex items-center justify-between">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between pl-2 lg:pl-0">
             <div>
-              <p class="text-[10px] uppercase tracking-widest text-slate-400 font-mono">Live Local Votes</p>
-              <p id="totalCommunityVotesStat" class="text-lg sm:text-2xl font-display font-extrabold text-amber-300 mt-0.5">6,850+</p>
+              <p class="text-[9px] sm:text-[10px] uppercase tracking-wider sm:tracking-widest text-slate-400 font-mono">Local Votes</p>
+              <p id="totalCommunityVotesStat" class="text-sm sm:text-2xl font-display font-extrabold text-amber-300 mt-0.5">6,850+</p>
             </div>
-            <span class="w-10 h-10 rounded-xl bg-orange-500/15 border border-orange-500/30 flex items-center justify-center text-orange-400">
+            <span class="hidden sm:flex w-10 h-10 rounded-xl bg-orange-500/15 border border-orange-500/30 items-center justify-center text-orange-400">
               <i class="fa-solid fa-fire text-base"></i>
             </span>
           </div>
@@ -233,58 +239,58 @@
     </section>
 
     <!-- Category Selector Tabs (3 Core Pillars) -->
-    <section class="mb-6">
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5" id="categoryTabs">
+    <section class="mb-5 sm:mb-6">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3.5" id="categoryTabs">
         <!-- Tab 1: Cafes -->
-        <button onclick="selectCategory('cafes')" id="tab-cafes" class="category-tab group text-left p-4 sm:p-5 rounded-2xl border transition-all flex items-start justify-between">
-          <div class="space-y-1">
+        <button onclick="selectCategory('cafes')" id="tab-cafes" class="category-tab group text-left p-3.5 sm:p-5 rounded-2xl border transition-all flex items-center sm:items-start justify-between">
+          <div class="space-y-0.5 sm:space-y-1">
             <div class="flex items-center gap-2.5">
-              <span class="w-9 h-9 rounded-xl flex items-center justify-center bg-amber-500/20 text-amber-400 border border-amber-500/30">
-                <i class="fa-solid fa-mug-hot"></i>
+              <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center bg-amber-500/20 text-amber-400 border border-amber-500/30 shrink-0">
+                <i class="fa-solid fa-mug-hot text-xs sm:text-sm"></i>
               </span>
-              <span class="font-display font-bold text-base sm:text-lg text-white">Cafés & Roasteries</span>
+              <span class="font-display font-bold text-sm sm:text-lg text-white">Cafés & Roasteries</span>
             </div>
-            <p class="text-xs text-slate-400 pl-11">Coffee Craft • Wi-Fi Utility • Ambience</p>
+            <p class="text-[11px] sm:text-xs text-slate-400 pl-10 sm:pl-11">Coffee Craft • Wi-Fi • Ambience</p>
           </div>
-          <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-slate-800/90 text-amber-300 border border-white/10" id="count-cafes">8</span>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-slate-800/90 text-amber-300 border border-white/10 shrink-0" id="count-cafes">8</span>
         </button>
 
         <!-- Tab 2: Restaurants -->
-        <button onclick="selectCategory('restaurants')" id="tab-restaurants" class="category-tab group text-left p-4 sm:p-5 rounded-2xl border transition-all flex items-start justify-between">
-          <div class="space-y-1">
+        <button onclick="selectCategory('restaurants')" id="tab-restaurants" class="category-tab group text-left p-3.5 sm:p-5 rounded-2xl border transition-all flex items-center sm:items-start justify-between">
+          <div class="space-y-0.5 sm:space-y-1">
             <div class="flex items-center gap-2.5">
-              <span class="w-9 h-9 rounded-xl flex items-center justify-center bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
-                <i class="fa-solid fa-utensils"></i>
+              <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 shrink-0">
+                <i class="fa-solid fa-utensils text-xs sm:text-sm"></i>
               </span>
-              <span class="font-display font-bold text-base sm:text-lg text-white">Dining & Legends</span>
+              <span class="font-display font-bold text-sm sm:text-lg text-white">Dining & Legends</span>
             </div>
-            <p class="text-xs text-slate-400 pl-11">Taste Consistency • Value • Service</p>
+            <p class="text-[11px] sm:text-xs text-slate-400 pl-10 sm:pl-11">Taste • Value • Service</p>
           </div>
-          <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-slate-800/90 text-emerald-300 border border-white/10" id="count-restaurants">8</span>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-slate-800/90 text-emerald-300 border border-white/10 shrink-0" id="count-restaurants">8</span>
         </button>
 
         <!-- Tab 3: Multiplexes -->
-        <button onclick="selectCategory('theaters')" id="tab-theaters" class="category-tab group text-left p-4 sm:p-5 rounded-2xl border transition-all flex items-start justify-between">
-          <div class="space-y-1">
+        <button onclick="selectCategory('theaters')" id="tab-theaters" class="category-tab group text-left p-3.5 sm:p-5 rounded-2xl border transition-all flex items-center sm:items-start justify-between">
+          <div class="space-y-0.5 sm:space-y-1">
             <div class="flex items-center gap-2.5">
-              <span class="w-9 h-9 rounded-xl flex items-center justify-center bg-purple-500/20 text-purple-400 border border-purple-500/30">
-                <i class="fa-solid fa-film"></i>
+              <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center bg-purple-500/20 text-purple-400 border border-purple-500/30 shrink-0">
+                <i class="fa-solid fa-film text-xs sm:text-sm"></i>
               </span>
-              <span class="font-display font-bold text-base sm:text-lg text-white">Cinema Screens</span>
+              <span class="font-display font-bold text-sm sm:text-lg text-white">Cinema Screens</span>
             </div>
-            <p class="text-xs text-slate-400 pl-11">4K Laser • Dolby Atmos • Comfort</p>
+            <p class="text-[11px] sm:text-xs text-slate-400 pl-10 sm:pl-11">4K Laser • Dolby Atmos • Comfort</p>
           </div>
-          <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-slate-800/90 text-purple-300 border border-white/10" id="count-theaters">8</span>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-slate-800/90 text-purple-300 border border-white/10 shrink-0" id="count-theaters">8</span>
         </button>
       </div>
     </section>
 
     <!-- Multi-Dimensional Filter Control Bar (8 Zones + Vibe + Search + Sort) -->
-    <section class="mb-7 space-y-3.5 bg-[#0c1220]/90 border border-white/10 rounded-2xl p-4 sm:p-5 shadow-xl">
+    <section class="mb-6 sm:mb-7 space-y-3 bg-[#0c1220]/90 border border-white/10 rounded-2xl p-3.5 sm:p-5 shadow-xl">
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <!-- Zone Filter Pills (All 8 Popular Surat Zones) -->
         <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 lg:pb-0">
-          <span class="text-xs font-mono uppercase tracking-wider text-slate-400 mr-1.5 flex items-center gap-1 shrink-0">
+          <span class="text-xs font-mono uppercase tracking-wider text-slate-400 mr-1 flex items-center gap-1 shrink-0">
             <i class="fa-solid fa-location-dot text-amber-400"></i> Area:
           </span>
           <button onclick="setZone('all')" data-zone="all" class="zone-pill shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold transition">All Surat</button>
@@ -298,23 +304,23 @@
           <button onclick="setZone('Varachha / Katargam')" data-zone="Varachha / Katargam" class="zone-pill shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold transition">Varachha / Katargam</button>
         </div>
 
-        <!-- Search & Sort Controls -->
-        <div class="flex items-center gap-2.5 shrink-0">
-          <div class="relative flex-grow sm:w-60">
+        <!-- Search & Sort Controls (Stacked cleanly on mobile so inputs stay full-width) -->
+        <div class="grid grid-cols-1 sm:flex items-center gap-2 shrink-0">
+          <div class="relative w-full sm:w-56">
             <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
             <input
               id="searchInput"
               type="text"
               oninput="handleSearch(this.value)"
               placeholder="Search spot, dish, or area..."
-              class="w-full pl-9 pr-3 py-2 bg-slate-950/90 border border-white/10 rounded-xl text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400/70"
+              class="w-full pl-9 pr-3 py-2.5 sm:py-2 bg-slate-950/90 border border-white/10 rounded-xl text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400/70"
             />
           </div>
 
           <select
             id="sortSelect"
             onchange="handleSort(this.value)"
-            class="bg-slate-950/90 border border-white/10 rounded-xl px-3 py-2 text-xs sm:text-sm text-slate-200 focus:outline-none focus:border-amber-400/70 cursor-pointer"
+            class="w-full sm:w-auto bg-slate-950/90 border border-white/10 rounded-xl px-3 py-2.5 sm:py-2 text-xs sm:text-sm text-slate-200 focus:outline-none focus:border-amber-400/70 cursor-pointer"
           >
             <option value="truescore">Sort: Highest TrueScore</option>
             <option value="vouches">Sort: Most Local Vouches</option>
@@ -336,18 +342,18 @@
     </section>
 
     <!-- Active Filter Context Header -->
-    <div class="flex flex-wrap items-center justify-between gap-2 mb-5 px-1">
-      <div class="flex items-center gap-2.5">
-        <h2 id="activeCategoryHeading" class="font-display font-extrabold text-xl sm:text-2xl text-white">Top Ranked Cafés & Roasteries</h2>
-        <span id="resultsCountBadge" class="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30">8 Spots</span>
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-4 sm:mb-5 px-0.5">
+      <div class="flex items-center gap-2">
+        <h2 id="activeCategoryHeading" class="font-display font-extrabold text-lg sm:text-2xl text-white">Top Ranked Cafés & Roasteries</h2>
+        <span id="resultsCountBadge" class="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30 shrink-0">8 Spots</span>
       </div>
-      <div class="text-xs text-slate-400 flex items-center gap-2">
+      <div class="text-[11px] sm:text-xs text-slate-400 flex items-center gap-1.5">
         <span><i class="fa-solid fa-bolt text-amber-400 mr-1"></i>Tap <strong class="text-slate-200">🔥 Vouch</strong> or <strong class="text-slate-200">📉 Overhyped</strong> to shift live rankings</span>
       </div>
     </div>
 
     <!-- Leaderboard Cards Grid -->
-    <section id="cardsGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+    <section id="cardsGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
       <!-- Cards injected via JS -->
     </section>
 
@@ -405,9 +411,9 @@
   <!-- ========================================== -->
   <!-- MODAL 1: "CAN'T DECIDE? PICK FOR ME" ROULETTE -->
   <!-- ========================================== -->
-  <div id="rouletteModal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-[#0e1424] border border-amber-500/30 rounded-3xl max-w-xl w-full p-6 sm:p-7 shadow-2xl relative my-8">
-      <button onclick="closeRouletteModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center">
+  <div id="rouletteModal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-[#0e1424] border border-amber-500/30 rounded-3xl max-w-xl w-full p-5 sm:p-7 shadow-2xl relative my-auto max-h-[92vh] overflow-y-auto">
+      <button onclick="closeRouletteModal()" class="absolute top-4 right-4 sm:top-5 sm:right-5 w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center">
         <i class="fa-solid fa-xmark"></i>
       </button>
 
@@ -475,9 +481,9 @@
   <!-- ========================================== -->
   <!-- MODAL 2: EDITORIAL METHODOLOGY MODAL       -->
   <!-- ========================================== -->
-  <div id="methodologyModal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-[#0e1424] border border-amber-500/30 rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl relative my-8">
-      <button onclick="closeMethodologyModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center">
+  <div id="methodologyModal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-[#0e1424] border border-amber-500/30 rounded-3xl max-w-2xl w-full p-5 sm:p-8 shadow-2xl relative my-auto max-h-[92vh] overflow-y-auto">
+      <button onclick="closeMethodologyModal()" class="absolute top-4 right-4 sm:top-5 sm:right-5 w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center">
         <i class="fa-solid fa-xmark"></i>
       </button>
 
@@ -517,9 +523,9 @@
   <!-- ========================================== -->
   <!-- MODAL 3: DISCREET CURATOR DATA SYNC MODAL  -->
   <!-- ========================================== -->
-  <div id="adminModal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-[#0e1424] border border-slate-700/80 rounded-3xl max-w-xl w-full p-6 sm:p-7 shadow-2xl relative my-8">
-      <button onclick="closeAdminModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center">
+  <div id="adminModal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-[#0e1424] border border-slate-700/80 rounded-3xl max-w-xl w-full p-5 sm:p-7 shadow-2xl relative my-auto max-h-[92vh] overflow-y-auto">
+      <button onclick="closeAdminModal()" class="absolute top-4 right-4 sm:top-5 sm:right-5 w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center">
         <i class="fa-solid fa-xmark"></i>
       </button>
 
@@ -546,9 +552,9 @@
   <!-- ========================================== -->
   <!-- MODAL 4: + SUGGEST A HIDDEN GEM MODAL       -->
   <!-- ========================================== -->
-  <div id="submitModal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-[#0e1424] border border-emerald-500/30 rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl relative my-8">
-      <button onclick="closeSubmitModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center">
+  <div id="submitModal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-[#0e1424] border border-emerald-500/30 rounded-3xl max-w-lg w-full p-5 sm:p-7 shadow-2xl relative my-auto max-h-[92vh] overflow-y-auto">
+      <button onclick="closeSubmitModal()" class="absolute top-4 right-4 sm:top-5 sm:right-5 w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center">
         <i class="fa-solid fa-xmark"></i>
       </button>
 
@@ -564,7 +570,7 @@
           <input required id="nomName" type="text" placeholder="e.g., Zero Gravity or Gopal Locho" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-500" />
         </div>
 
-        <div class="grid grid-cols-2 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-mono uppercase text-slate-300 mb-1">Category *</label>
             <select id="nomCat" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white">
@@ -588,7 +594,7 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-2 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-mono uppercase text-slate-300 mb-1">Approx Price / Ticket</label>
             <input required id="nomPrice" type="text" placeholder="e.g., ₹650 for two" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white" />
@@ -624,9 +630,9 @@
   <!-- ========================================== -->
   <!-- MODAL 5: SIDE-BY-SIDE "VERSUS" COMPARISON   -->
   <!-- ========================================== -->
-  <div id="compareModal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-[#0e1424] border border-amber-500/40 rounded-3xl max-w-4xl w-full p-6 sm:p-8 shadow-2xl relative my-8 max-h-[92vh] overflow-y-auto">
-      <button onclick="closeCompareModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center">
+  <div id="compareModal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-[#0e1424] border border-amber-500/40 rounded-3xl max-w-4xl w-full p-5 sm:p-8 shadow-2xl relative my-auto max-h-[92vh] overflow-y-auto">
+      <button onclick="closeCompareModal()" class="absolute top-4 right-4 sm:top-5 sm:right-5 w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center">
         <i class="fa-solid fa-xmark"></i>
       </button>
       <div class="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-amber-400 mb-1">
@@ -1431,22 +1437,22 @@
           : "bg-slate-800/90 text-slate-300 font-semibold border border-white/10";
 
         return `
-        <article class="editorial-card ${rank === 1 ? 'rank-one-card' : ''} rounded-3xl ${isCompared ? 'border-amber-400 ring-2 ring-amber-400/40' : ''} p-5 sm:p-6 flex flex-col justify-between relative overflow-hidden">
+        <article class="editorial-card ${rank === 1 ? 'rank-one-card' : ''} rounded-2xl sm:rounded-3xl ${isCompared ? 'border-amber-400 ring-2 ring-amber-400/40' : ''} p-4 sm:p-6 flex flex-col justify-between relative overflow-hidden">
           <div>
             <!-- Top Row: Rank Badge, Accolade & Compare Toggle -->
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
-              <div class="flex items-center gap-2">
-                <span class="px-2.5 py-1 rounded-lg text-xs font-mono ${rankBadgeStyle}">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div class="flex flex-wrap items-center gap-1.5 min-w-0">
+                <span class="px-2 py-1 rounded-lg text-[11px] sm:text-xs font-mono shrink-0 ${rankBadgeStyle}">
                   ${rank === 1 ? '👑 #1' : '#' + rank} in Surat
                 </span>
-                <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-500/10 text-amber-300 border border-amber-500/25">
+                <span class="px-2 py-1 rounded-lg text-[11px] sm:text-xs font-semibold bg-amber-500/10 text-amber-300 border border-amber-500/25 truncate max-w-[175px] sm:max-w-none">
                   <i class="fa-solid fa-award mr-1"></i>${spot.tag}
                 </span>
               </div>
 
               <button
                 onclick="toggleCompare('${spot.id}')"
-                class="px-2.5 py-1 rounded-xl text-xs font-semibold border transition flex items-center gap-1.5 ${
+                class="px-2.5 py-1.5 rounded-xl text-xs font-semibold border transition flex items-center gap-1 shrink-0 ${
                   isCompared
                     ? 'bg-amber-400 text-slate-950 border-amber-300 font-bold shadow-sm shadow-amber-500/30'
                     : 'bg-slate-950/80 hover:bg-slate-800 text-slate-300 border-white/10'
@@ -1457,15 +1463,15 @@
             </div>
 
             <!-- Title, Location & TrueScore Badge -->
-            <div class="flex items-start justify-between gap-4 mb-4">
-              <div>
-                <h3 class="font-display font-extrabold text-xl sm:text-2xl text-white leading-snug tracking-tight">${spot.name}</h3>
-                <div class="flex flex-wrap items-center gap-2 mt-1 text-xs text-slate-400">
+            <div class="flex items-start justify-between gap-3 mb-3.5 sm:mb-4">
+              <div class="min-w-0">
+                <h3 class="font-display font-extrabold text-lg sm:text-2xl text-white leading-snug tracking-tight">${spot.name}</h3>
+                <div class="flex flex-wrap items-center gap-x-2 gap-y-1 mt-1 text-xs text-slate-400">
                   <span><i class="fa-solid fa-location-dot text-amber-400 mr-1"></i>${spot.area}</span>
                   <span>•</span>
                   <span class="text-slate-200 font-semibold">${spot.priceText}</span>
                 </div>
-                <div class="flex flex-wrap items-center gap-2 mt-2.5">
+                <div class="flex flex-wrap items-center gap-1.5 mt-2.5">
                   <span class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-slate-950/90 text-slate-300 border border-white/10">
                     <i class="fa-brands fa-google text-amber-400 mr-1"></i>${spot.googleRating}
                   </span>
@@ -1476,20 +1482,20 @@
               </div>
 
               <!-- TrueScore Diamond-Trimmed Score Box -->
-              <div class="shrink-0 text-center bg-gradient-to-b from-slate-950 to-[#0a0f1c] border border-amber-400/50 rounded-2xl px-3.5 py-2.5 shadow-lg">
-                <div class="text-[10px] font-mono uppercase tracking-widest text-amber-400 font-bold">TrueScore</div>
-                <div class="font-display font-extrabold text-2xl sm:text-3xl text-white leading-none mt-0.5">${liveScore}</div>
-                <div class="text-[10px] text-slate-400 mt-0.5 font-mono">/ 10.0</div>
+              <div class="shrink-0 text-center bg-gradient-to-b from-slate-950 to-[#0a0f1c] border border-amber-400/50 rounded-2xl px-3 py-2 sm:px-3.5 sm:py-2.5 shadow-lg">
+                <div class="text-[9px] sm:text-[10px] font-mono uppercase tracking-widest text-amber-400 font-bold">TrueScore</div>
+                <div class="font-display font-extrabold text-xl sm:text-3xl text-white leading-none mt-0.5">${liveScore}</div>
+                <div class="text-[9px] sm:text-[10px] text-slate-400 mt-0.5 font-mono">/ 10.0</div>
               </div>
             </div>
 
-            <!-- Category Sub-Score Bars -->
-            <div class="grid grid-cols-3 gap-2.5 bg-slate-950/75 border border-white/[0.08] rounded-2xl p-3 mb-4">
+            <!-- Category Sub-Score Bars (1-Col on Mobile so labels never truncate, 3-Col on Tablet/Desktop) -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 bg-slate-950/75 border border-white/[0.08] rounded-2xl p-3 mb-3.5 sm:mb-4">
               ${(spot.subScores || [9.0, 8.8, 9.0]).map((sc, i) => `
                 <div>
                   <div class="flex items-center justify-between text-[11px] mb-1">
-                    <span class="text-slate-400 truncate pr-1" title="${subLabels[i]}">${subLabels[i]}</span>
-                    <span class="font-mono font-bold text-slate-200">${sc}</span>
+                    <span class="text-slate-300 sm:text-slate-400 sm:truncate pr-1" title="${subLabels[i]}">${subLabels[i]}</span>
+                    <span class="font-mono font-bold text-slate-200 shrink-0">${sc}</span>
                   </div>
                   <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
                     <div class="h-full rounded-full ${sc >= 9.2 ? 'bg-gradient-to-r from-emerald-400 to-teal-300' : 'bg-gradient-to-r from-amber-400 to-orange-400'}" style="width: ${Math.min(100, sc * 10)}%"></div>
@@ -1499,13 +1505,13 @@
             </div>
 
             <!-- What's Great, The Catch & Must-Try -->
-            <div class="space-y-2.5 text-xs sm:text-sm bg-white/[0.025] rounded-2xl p-3.5 border border-white/[0.07] mb-4">
+            <div class="space-y-2.5 text-xs sm:text-sm bg-white/[0.025] rounded-2xl p-3 sm:p-3.5 border border-white/[0.07] mb-3.5 sm:mb-4">
               <div class="flex items-start gap-2">
-                <span class="text-emerald-400 font-bold shrink-0 mt-0.5">✅ What's Great:</span>
+                <span class="text-emerald-400 font-bold shrink-0 mt-0.5">✅ Great:</span>
                 <p class="text-slate-200 leading-relaxed">${spot.theGood}</p>
               </div>
               <div class="flex items-start gap-2">
-                <span class="text-amber-400 font-bold shrink-0 mt-0.5">⚠️ The Catch:</span>
+                <span class="text-amber-400 font-bold shrink-0 mt-0.5">⚠️ Catch:</span>
                 <p class="text-slate-300 leading-relaxed">${spot.theCatch}</p>
               </div>
               <div class="pt-2 border-t border-white/[0.07] flex flex-wrap items-center gap-1.5">
@@ -1519,10 +1525,10 @@
 
           <!-- Footer Action Row -->
           <div class="pt-3 border-t border-white/[0.08] flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-1.5 sm:gap-2">
               <button
                 onclick="castVote('${spot.id}', 'vouch')"
-                class="px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition ${
+                class="px-2.5 sm:px-3 py-2 sm:py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition ${
                   userVote === 'vouch'
                     ? 'bg-emerald-400 text-slate-950 font-bold shadow-md shadow-emerald-500/25'
                     : 'bg-slate-800/90 hover:bg-slate-700 text-emerald-300 border border-white/10'
@@ -1535,7 +1541,7 @@
 
               <button
                 onclick="castVote('${spot.id}', 'overhyped')"
-                class="px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition ${
+                class="px-2.5 sm:px-3 py-2 sm:py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition ${
                   userVote === 'overhyped'
                     ? 'bg-rose-500 text-white font-bold shadow-md shadow-rose-500/25'
                     : 'bg-slate-900/80 hover:bg-slate-800 text-slate-400 hover:text-rose-300 border border-white/[0.07]'
@@ -1551,7 +1557,7 @@
               href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(spot.name + ' ' + spot.area + ' Surat')}"
               target="_blank"
               rel="noopener noreferrer"
-              class="px-3 py-1.5 rounded-xl bg-slate-950 hover:bg-slate-800 text-slate-200 hover:text-amber-300 border border-white/10 text-xs font-semibold flex items-center gap-1.5 transition"
+              class="px-3 py-2 sm:py-1.5 rounded-xl bg-slate-950 hover:bg-slate-800 text-slate-200 hover:text-amber-300 border border-white/10 text-xs font-semibold flex items-center gap-1.5 transition shrink-0"
             >
               <i class="fa-solid fa-diamond-turn-right text-amber-400"></i> Maps
             </a>
